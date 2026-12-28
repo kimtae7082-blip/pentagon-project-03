@@ -1,0 +1,1460 @@
+{
+  "schema_version": 2,
+  "project": "PENTAGON",
+  "scope": "team_internal_review",
+  "generated_on_kst": "2026-12-28",
+  "runtime_ready": false,
+  "publication_approved": false,
+  "contract_status": "REVIEW_REQUIRED_REAL_DATA_ADAPTER",
+  "source_windows": {
+    "release": {
+      "source_table": "annual.csv",
+      "dataset": "H-008",
+      "partial_year": 2026,
+      "cutoff_inclusive": "2026-12-13"
+    },
+    "price_and_feature_and_choice": {
+      "source_table": "games.csv",
+      "dataset": "KR55",
+      "observed_on": "2026-12-15",
+      "sample_count": 54,
+      "known_price_count": 49,
+      "positive_price_count": 35,
+      "zero_price_count": 14,
+      "unknown_price_count": 5
+    },
+    "language_trend": {
+      "dataset": "HF",
+      "observed_on": "2026-12-15"
+    },
+    "reviews": {
+      "source_tables": [
+        "review_comparable.csv",
+        "games.csv"
+      ],
+      "scope": "A20_CUMULATIVE",
+      "sample_count": 20,
+      "plotted_count": 17,
+      "zero_count": 3
+    },
+    "choice": {
+      "budget_krw": 20000,
+      "review_filter_applied": false,
+      "kr55_a20_common_app_ids": 0
+    },
+    "genre_share": {
+      "source_tables": [
+        "genres.csv",
+        "candidate_index.csv",
+        "app_genres.csv",
+        "annual.csv"
+      ],
+      "dataset": "H-008",
+      "cutoff_inclusive": "2026-12-13",
+      "partial_year": 2026,
+      "denominator": "core_genre_base",
+      "share_rule": "each candidate distributes 1/k among its k identified core genres; preserve published weighted_share rounded to eight decimal places"
+    },
+    "dlc_cost": {
+      "source_table": "cost_paths.csv",
+      "dataset": "T49",
+      "observed_on": "2026-12-15",
+      "region": "KR",
+      "currency": "KRW",
+      "sample_count": 3,
+      "cycle": "1회",
+      "scope": "selected examples; not market representative; optional expansions"
+    }
+  },
+  "source_versions": {
+    "approved_R16_sha256": "2085803328e4103ccd9b00b61091f1d6295277b432d3e2a6b90d8ee62e14856a",
+    "BI_submission_sha256": "6bc783c3d5dc76a0c9edd4ac9be081ec85b271e66ba49f5f0e3bf0483c645d51",
+    "R17_qa_sha256": "c3df72818c3d26eae2a1a17de0fb0f80dee115651e92b254b30660ccfb4352a0",
+    "HF_aggregate_sheet_modified_utc": "2026-12-15T11:12:21.520Z"
+  },
+  "charts": {
+    "price_distribution": [
+      {
+        "bin_id": 1,
+        "bin_label_10000_krw": "1~9,999원",
+        "lower_krw_inclusive": 1,
+        "upper_krw_exclusive": 10000,
+        "game_count": 11
+      },
+      {
+        "bin_id": 2,
+        "bin_label_10000_krw": "10,000~19,999원",
+        "lower_krw_inclusive": 10000,
+        "upper_krw_exclusive": 20000,
+        "game_count": 9
+      },
+      {
+        "bin_id": 3,
+        "bin_label_10000_krw": "20,000~29,999원",
+        "lower_krw_inclusive": 20000,
+        "upper_krw_exclusive": 30000,
+        "game_count": 6
+      },
+      {
+        "bin_id": 4,
+        "bin_label_10000_krw": "30,000~39,999원",
+        "lower_krw_inclusive": 30000,
+        "upper_krw_exclusive": 40000,
+        "game_count": 1
+      },
+      {
+        "bin_id": 5,
+        "bin_label_10000_krw": "40,000~49,999원",
+        "lower_krw_inclusive": 40000,
+        "upper_krw_exclusive": 50000,
+        "game_count": 2
+      },
+      {
+        "bin_id": 6,
+        "bin_label_10000_krw": "50,000~59,999원",
+        "lower_krw_inclusive": 50000,
+        "upper_krw_exclusive": 60000,
+        "game_count": 3
+      },
+      {
+        "bin_id": 7,
+        "bin_label_10000_krw": "60,000~69,999원",
+        "lower_krw_inclusive": 60000,
+        "upper_krw_exclusive": 70000,
+        "game_count": 3
+      }
+    ],
+    "korean_support_by_feature": [
+      {
+        "feature": "korean_interface",
+        "supported_count": 29,
+        "unsupported_count": 5,
+        "unknown_count": 20,
+        "sample_count": 54
+      },
+      {
+        "feature": "korean_subtitles",
+        "supported_count": 16,
+        "unsupported_count": 18,
+        "unknown_count": 20,
+        "sample_count": 54
+      },
+      {
+        "feature": "korean_audio",
+        "supported_count": 7,
+        "unsupported_count": 27,
+        "unknown_count": 20,
+        "sample_count": 54
+      }
+    ],
+    "choice_funnel": [
+      {
+        "step": 1,
+        "step_key": "all_kr55_games",
+        "input_count": 54,
+        "selected_count": 54,
+        "excluded_known_count": 0,
+        "unknown_count": 0
+      },
+      {
+        "step": 2,
+        "step_key": "price_lte_20000_krw",
+        "input_count": 54,
+        "selected_count": 34,
+        "excluded_known_count": 15,
+        "unknown_count": 5
+      },
+      {
+        "step": 3,
+        "step_key": "korean_interface_supported",
+        "input_count": 34,
+        "selected_count": 22,
+        "excluded_known_count": 3,
+        "unknown_count": 9
+      }
+    ],
+    "choice_filter_combinations": [
+      {
+        "combination_id": "00",
+        "budget_enabled": false,
+        "korean_menu_enabled": false,
+        "budget_krw": null,
+        "sample_count": 54,
+        "selected_count": 54,
+        "excluded_known_count": 0,
+        "unknown_count": 0
+      },
+      {
+        "combination_id": "10",
+        "budget_enabled": true,
+        "korean_menu_enabled": false,
+        "budget_krw": 20000,
+        "sample_count": 54,
+        "selected_count": 34,
+        "excluded_known_count": 15,
+        "unknown_count": 5
+      },
+      {
+        "combination_id": "01",
+        "budget_enabled": false,
+        "korean_menu_enabled": true,
+        "budget_krw": null,
+        "sample_count": 54,
+        "selected_count": 29,
+        "excluded_known_count": 5,
+        "unknown_count": 20
+      },
+      {
+        "combination_id": "11",
+        "budget_enabled": true,
+        "korean_menu_enabled": true,
+        "budget_krw": 20000,
+        "sample_count": 54,
+        "selected_count": 22,
+        "excluded_known_count": 18,
+        "unknown_count": 14
+      }
+    ],
+    "release_candidates": [
+      {
+        "release_year": 2017,
+        "candidate_count": 5888,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "candidate_count": 7406,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "candidate_count": 7214,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "candidate_count": 8723,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "candidate_count": 10348,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "candidate_count": 11306,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "candidate_count": 13227,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "candidate_count": 17992,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "candidate_count": 21565,
+        "partial_year": false
+      },
+      {
+        "release_year": 2026,
+        "candidate_count": 32906,
+        "partial_year": true
+      }
+    ],
+    "dlc_cost_comparison": [
+      {
+        "route_id": "KR-T49:6",
+        "app_id": "1222670",
+        "game_name": "The Sims 4",
+        "product_id": "1235733",
+        "dlc_name": "Seasons",
+        "base_krw": 0,
+        "additional_krw": 44000,
+        "first_krw": 44000,
+        "cycle": "1회",
+        "recurring": false,
+        "condition": "확장 목표에 필수 / 본편 선택 | 기본 심·건축·생활은 무료; 계절 확장과 동일 아님",
+        "evidence_id": "T49:6",
+        "observed_at": "2026-12-15",
+        "region": "KR",
+        "currency": "KRW"
+      },
+      {
+        "route_id": "KR-T49:8",
+        "app_id": "281990",
+        "game_name": "Stellaris",
+        "product_id": "716670",
+        "dlc_name": "Apocalypse",
+        "base_krw": 55000,
+        "additional_krw": 22000,
+        "first_krw": 77000,
+        "cycle": "1회",
+        "recurring": false,
+        "condition": "본편 필요 / 확장 목표 필수 | 본편 기본 전략만 이용하면 추가 0원",
+        "evidence_id": "T49:8",
+        "observed_at": "2026-12-15",
+        "region": "KR",
+        "currency": "KRW"
+      },
+      {
+        "route_id": "KR-T49:10",
+        "app_id": "394360",
+        "game_name": "Hearts of Iron IV",
+        "product_id": "1158100",
+        "dlc_name": "La Résistance",
+        "base_krw": 55000,
+        "additional_krw": 22000,
+        "first_krw": 77000,
+        "cycle": "1회",
+        "recurring": false,
+        "condition": "본편 필요 / 해당 확장 목표 필수 | 본편 기본 전략만 이용하면 추가 0원",
+        "evidence_id": "T49:10",
+        "observed_at": "2026-12-15",
+        "region": "KR",
+        "currency": "KRW"
+      }
+    ],
+    "review_comparison": [
+      {
+        "app_id": "1034400",
+        "game_name": "Mystery Solitaire The Black Raven",
+        "total_reviews": 26,
+        "positive_reviews": 21,
+        "negative_reviews": 5,
+        "positive_rate": 0.8076923076923077,
+        "observed_at_kst": "2026-12-15T10:24:38+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 6
+      },
+      {
+        "app_id": "3292190",
+        "game_name": "버튜버 파라노이아 - Vtuber Paranoia",
+        "total_reviews": 20,
+        "positive_reviews": 19,
+        "negative_reviews": 1,
+        "positive_rate": 0.95,
+        "observed_at_kst": "2026-12-15T10:24:39+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 4
+      },
+      {
+        "app_id": "3631080",
+        "game_name": "Maze Quest VR",
+        "total_reviews": 0,
+        "positive_reviews": 0,
+        "negative_reviews": 0,
+        "positive_rate": null,
+        "observed_at_kst": "2026-12-15T10:24:38+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": false,
+        "chart_order": null
+      },
+      {
+        "app_id": "1654170",
+        "game_name": "Agony VR",
+        "total_reviews": 36,
+        "positive_reviews": 30,
+        "negative_reviews": 6,
+        "positive_rate": 0.8333333333333334,
+        "observed_at_kst": "2026-12-15T10:24:43+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 10
+      },
+      {
+        "app_id": "1934300",
+        "game_name": "Armored Brigade II",
+        "total_reviews": 263,
+        "positive_reviews": 236,
+        "negative_reviews": 27,
+        "positive_rate": 0.8973384030418251,
+        "observed_at_kst": "2026-12-15T10:24:44+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 15
+      },
+      {
+        "app_id": "700340",
+        "game_name": "Galacatraz: Eject Equip Escape",
+        "total_reviews": 0,
+        "positive_reviews": 0,
+        "negative_reviews": 0,
+        "positive_rate": null,
+        "observed_at_kst": "2026-12-15T10:24:43+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": false,
+        "chart_order": null
+      },
+      {
+        "app_id": "1157670",
+        "game_name": "Hepta Beats",
+        "total_reviews": 32,
+        "positive_reviews": 28,
+        "negative_reviews": 4,
+        "positive_rate": 0.875,
+        "observed_at_kst": "2026-12-15T10:24:49+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 9
+      },
+      {
+        "app_id": "1540330",
+        "game_name": "MUMBA IV: Egypt Jewels",
+        "total_reviews": 27,
+        "positive_reviews": 21,
+        "negative_reviews": 6,
+        "positive_rate": 0.7777777777777778,
+        "observed_at_kst": "2026-12-15T10:24:49+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 8
+      },
+      {
+        "app_id": "1108640",
+        "game_name": "OMNIMUS",
+        "total_reviews": 56,
+        "positive_reviews": 49,
+        "negative_reviews": 7,
+        "positive_rate": 0.875,
+        "observed_at_kst": "2026-12-15T10:24:49+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 11
+      },
+      {
+        "app_id": "1025440",
+        "game_name": "Fantasy General II",
+        "total_reviews": 2009,
+        "positive_reviews": 1618,
+        "negative_reviews": 391,
+        "positive_rate": 0.8053758088601294,
+        "observed_at_kst": "2026-12-15T10:24:55+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 17
+      },
+      {
+        "app_id": "2113450",
+        "game_name": "Forests, Fields and Fortresses",
+        "total_reviews": 83,
+        "positive_reviews": 79,
+        "negative_reviews": 4,
+        "positive_rate": 0.9518072289156626,
+        "observed_at_kst": "2026-12-15T10:24:54+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 14
+      },
+      {
+        "app_id": "2922740",
+        "game_name": "DogDogDog",
+        "total_reviews": 58,
+        "positive_reviews": 44,
+        "negative_reviews": 14,
+        "positive_rate": 0.7586206896551724,
+        "observed_at_kst": "2026-12-15T10:24:55+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 12
+      },
+      {
+        "app_id": "1282900",
+        "game_name": "Bacon Quest - Lovers' Beef Special Edition",
+        "total_reviews": 26,
+        "positive_reviews": 18,
+        "negative_reviews": 8,
+        "positive_rate": 0.6923076923076923,
+        "observed_at_kst": "2026-12-15T10:25:00+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 7
+      },
+      {
+        "app_id": "2517090",
+        "game_name": "Challenge from the Black Cat",
+        "total_reviews": 3,
+        "positive_reviews": 3,
+        "negative_reviews": 0,
+        "positive_rate": 1.0,
+        "observed_at_kst": "2026-12-15T10:25:00+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 1
+      },
+      {
+        "app_id": "2260230",
+        "game_name": "Midnight Dash",
+        "total_reviews": 21,
+        "positive_reviews": 19,
+        "negative_reviews": 2,
+        "positive_rate": 0.9047619047619048,
+        "observed_at_kst": "2026-12-15T10:25:00+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 5
+      },
+      {
+        "app_id": "2403000",
+        "game_name": "Fantasy Amusement Park",
+        "total_reviews": 415,
+        "positive_reviews": 358,
+        "negative_reviews": 57,
+        "positive_rate": 0.8626506024096385,
+        "observed_at_kst": "2026-12-15T10:25:06+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 16
+      },
+      {
+        "app_id": "2713630",
+        "game_name": "Black Market",
+        "total_reviews": 15,
+        "positive_reviews": 13,
+        "negative_reviews": 2,
+        "positive_rate": 0.8666666666666667,
+        "observed_at_kst": "2026-12-15T10:25:06+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 3
+      },
+      {
+        "app_id": "1607040",
+        "game_name": "Evertried",
+        "total_reviews": 77,
+        "positive_reviews": 59,
+        "negative_reviews": 18,
+        "positive_rate": 0.7662337662337663,
+        "observed_at_kst": "2026-12-15T10:24:24+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 13
+      },
+      {
+        "app_id": "815170",
+        "game_name": "Zombie World",
+        "total_reviews": 4,
+        "positive_reviews": 0,
+        "negative_reviews": 4,
+        "positive_rate": 0.0,
+        "observed_at_kst": "2026-12-15T10:25:06+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": true,
+        "chart_order": 2
+      },
+      {
+        "app_id": "2072070",
+        "game_name": "RPG Plus - Virtual Tabletop",
+        "total_reviews": 0,
+        "positive_reviews": 0,
+        "negative_reviews": 0,
+        "positive_rate": null,
+        "observed_at_kst": "2026-12-15T10:25:12+09:00",
+        "review_scope": "A20_CUMULATIVE",
+        "plotted": false,
+        "chart_order": null
+      }
+    ],
+    "korean_support_by_year": [
+      {
+        "release_year": 2017,
+        "eligible_app_count": 5922,
+        "language_known_count": 5919,
+        "korean_supported_count": 613,
+        "language_unknown_count": 3,
+        "korean_support_rate": 0.10356479134989019,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "eligible_app_count": 7453,
+        "language_known_count": 7448,
+        "korean_supported_count": 847,
+        "language_unknown_count": 5,
+        "korean_support_rate": 0.1137218045112782,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "eligible_app_count": 7237,
+        "language_known_count": 7228,
+        "korean_supported_count": 942,
+        "language_unknown_count": 9,
+        "korean_support_rate": 0.13032650802434975,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "eligible_app_count": 8742,
+        "language_known_count": 8735,
+        "korean_supported_count": 1195,
+        "language_unknown_count": 7,
+        "korean_support_rate": 0.13680595306239268,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "eligible_app_count": 10387,
+        "language_known_count": 10346,
+        "korean_supported_count": 1517,
+        "language_unknown_count": 41,
+        "korean_support_rate": 0.14662671563889426,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "eligible_app_count": 11376,
+        "language_known_count": 11345,
+        "korean_supported_count": 1782,
+        "language_unknown_count": 31,
+        "korean_support_rate": 0.15707360070515647,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "eligible_app_count": 13303,
+        "language_known_count": 13268,
+        "korean_supported_count": 2479,
+        "language_unknown_count": 35,
+        "korean_support_rate": 0.18684051854085015,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "eligible_app_count": 18049,
+        "language_known_count": 17971,
+        "korean_supported_count": 3939,
+        "language_unknown_count": 78,
+        "korean_support_rate": 0.21918646708586056,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "eligible_app_count": 21638,
+        "language_known_count": 21582,
+        "korean_supported_count": 5363,
+        "language_unknown_count": 56,
+        "korean_support_rate": 0.24849411546659253,
+        "partial_year": false
+      },
+      {
+        "release_year": 2026,
+        "eligible_app_count": 32924,
+        "language_known_count": 32920,
+        "korean_supported_count": 10062,
+        "language_unknown_count": 4,
+        "korean_support_rate": 0.30565006075334145,
+        "partial_year": true
+      }
+    ],
+    "genre_share_by_year": [
+      {
+        "release_year": 2017,
+        "genre": "Action",
+        "base": 5695,
+        "app_count": 2609,
+        "weighted_share": 0.17917729,
+        "partial_year": false
+      },
+      {
+        "release_year": 2017,
+        "genre": "Adventure",
+        "base": 5695,
+        "app_count": 2264,
+        "weighted_share": 0.14721923,
+        "partial_year": false
+      },
+      {
+        "release_year": 2017,
+        "genre": "Casual",
+        "base": 5695,
+        "app_count": 2365,
+        "weighted_share": 0.15590618,
+        "partial_year": false
+      },
+      {
+        "release_year": 2017,
+        "genre": "Indie",
+        "base": 5695,
+        "app_count": 4203,
+        "weighted_share": 0.2882247,
+        "partial_year": false
+      },
+      {
+        "release_year": 2017,
+        "genre": "Massively Multiplayer",
+        "base": 5695,
+        "app_count": 148,
+        "weighted_share": 0.00754031,
+        "partial_year": false
+      },
+      {
+        "release_year": 2017,
+        "genre": "RPG",
+        "base": 5695,
+        "app_count": 832,
+        "weighted_share": 0.05218327,
+        "partial_year": false
+      },
+      {
+        "release_year": 2017,
+        "genre": "Racing",
+        "base": 5695,
+        "app_count": 207,
+        "weighted_share": 0.01254763,
+        "partial_year": false
+      },
+      {
+        "release_year": 2017,
+        "genre": "Simulation",
+        "base": 5695,
+        "app_count": 1118,
+        "weighted_share": 0.0667422,
+        "partial_year": false
+      },
+      {
+        "release_year": 2017,
+        "genre": "Sports",
+        "base": 5695,
+        "app_count": 319,
+        "weighted_share": 0.01883865,
+        "partial_year": false
+      },
+      {
+        "release_year": 2017,
+        "genre": "Strategy",
+        "base": 5695,
+        "app_count": 1086,
+        "weighted_share": 0.07162054,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "Action",
+        "base": 7256,
+        "app_count": 3146,
+        "weighted_share": 0.16386526,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "Adventure",
+        "base": 7256,
+        "app_count": 2787,
+        "weighted_share": 0.13631762,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "Casual",
+        "base": 7256,
+        "app_count": 3336,
+        "weighted_share": 0.17118499,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "Indie",
+        "base": 7256,
+        "app_count": 5709,
+        "weighted_share": 0.30926792,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "Massively Multiplayer",
+        "base": 7256,
+        "app_count": 188,
+        "weighted_share": 0.00718032,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "RPG",
+        "base": 7256,
+        "app_count": 1164,
+        "weighted_share": 0.05221333,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "Racing",
+        "base": 7256,
+        "app_count": 268,
+        "weighted_share": 0.01195152,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "Simulation",
+        "base": 7256,
+        "app_count": 1490,
+        "weighted_share": 0.06957515,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "Sports",
+        "base": 7256,
+        "app_count": 393,
+        "weighted_share": 0.01629773,
+        "partial_year": false
+      },
+      {
+        "release_year": 2018,
+        "genre": "Strategy",
+        "base": 7256,
+        "app_count": 1343,
+        "weighted_share": 0.06214616,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "Action",
+        "base": 7036,
+        "app_count": 3004,
+        "weighted_share": 0.16191914,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "Adventure",
+        "base": 7036,
+        "app_count": 2886,
+        "weighted_share": 0.14572691,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "Casual",
+        "base": 7036,
+        "app_count": 3070,
+        "weighted_share": 0.16092223,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "Indie",
+        "base": 7036,
+        "app_count": 5497,
+        "weighted_share": 0.3038572,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "Massively Multiplayer",
+        "base": 7036,
+        "app_count": 177,
+        "weighted_share": 0.00711714,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "RPG",
+        "base": 7036,
+        "app_count": 1319,
+        "weighted_share": 0.06059906,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "Racing",
+        "base": 7036,
+        "app_count": 267,
+        "weighted_share": 0.01152847,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "Simulation",
+        "base": 7036,
+        "app_count": 1416,
+        "weighted_share": 0.06744092,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "Sports",
+        "base": 7036,
+        "app_count": 343,
+        "weighted_share": 0.01485625,
+        "partial_year": false
+      },
+      {
+        "release_year": 2019,
+        "genre": "Strategy",
+        "base": 7036,
+        "app_count": 1353,
+        "weighted_share": 0.06603268,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "Action",
+        "base": 8592,
+        "app_count": 3696,
+        "weighted_share": 0.16199524,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "Adventure",
+        "base": 8592,
+        "app_count": 3496,
+        "weighted_share": 0.14149555,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "Casual",
+        "base": 8592,
+        "app_count": 3886,
+        "weighted_share": 0.17102842,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "Indie",
+        "base": 8592,
+        "app_count": 6549,
+        "weighted_share": 0.29578803,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "Massively Multiplayer",
+        "base": 8592,
+        "app_count": 217,
+        "weighted_share": 0.00687646,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "RPG",
+        "base": 8592,
+        "app_count": 1531,
+        "weighted_share": 0.05721403,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "Racing",
+        "base": 8592,
+        "app_count": 302,
+        "weighted_share": 0.01135566,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "Simulation",
+        "base": 8592,
+        "app_count": 1822,
+        "weighted_share": 0.07156533,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "Sports",
+        "base": 8592,
+        "app_count": 436,
+        "weighted_share": 0.01565243,
+        "partial_year": false
+      },
+      {
+        "release_year": 2020,
+        "genre": "Strategy",
+        "base": 8592,
+        "app_count": 1685,
+        "weighted_share": 0.06702885,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "Action",
+        "base": 10207,
+        "app_count": 4162,
+        "weighted_share": 0.15490552,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "Adventure",
+        "base": 10207,
+        "app_count": 4278,
+        "weighted_share": 0.14921696,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "Casual",
+        "base": 10207,
+        "app_count": 4797,
+        "weighted_share": 0.19236242,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "Indie",
+        "base": 10207,
+        "app_count": 7330,
+        "weighted_share": 0.27525966,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "Massively Multiplayer",
+        "base": 10207,
+        "app_count": 214,
+        "weighted_share": 0.00551819,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "RPG",
+        "base": 10207,
+        "app_count": 1880,
+        "weighted_share": 0.06364295,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "Racing",
+        "base": 10207,
+        "app_count": 369,
+        "weighted_share": 0.01186316,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "Simulation",
+        "base": 10207,
+        "app_count": 2049,
+        "weighted_share": 0.06990421,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "Sports",
+        "base": 10207,
+        "app_count": 406,
+        "weighted_share": 0.01220886,
+        "partial_year": false
+      },
+      {
+        "release_year": 2021,
+        "genre": "Strategy",
+        "base": 10207,
+        "app_count": 1900,
+        "weighted_share": 0.06511805,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "Action",
+        "base": 11178,
+        "app_count": 4571,
+        "weighted_share": 0.1624755,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "Adventure",
+        "base": 11178,
+        "app_count": 4646,
+        "weighted_share": 0.15231322,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "Casual",
+        "base": 11178,
+        "app_count": 5082,
+        "weighted_share": 0.18099551,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "Indie",
+        "base": 11178,
+        "app_count": 7784,
+        "weighted_share": 0.26661732,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "Massively Multiplayer",
+        "base": 11178,
+        "app_count": 265,
+        "weighted_share": 0.00649575,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "RPG",
+        "base": 11178,
+        "app_count": 2130,
+        "weighted_share": 0.06555667,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "Racing",
+        "base": 11178,
+        "app_count": 426,
+        "weighted_share": 0.01244906,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "Simulation",
+        "base": 11178,
+        "app_count": 2310,
+        "weighted_share": 0.07243352,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "Sports",
+        "base": 11178,
+        "app_count": 486,
+        "weighted_share": 0.01368494,
+        "partial_year": false
+      },
+      {
+        "release_year": 2022,
+        "genre": "Strategy",
+        "base": 11178,
+        "app_count": 2173,
+        "weighted_share": 0.0669785,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "Action",
+        "base": 13087,
+        "app_count": 5496,
+        "weighted_share": 0.16449864,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "Adventure",
+        "base": 13087,
+        "app_count": 5470,
+        "weighted_share": 0.15153967,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "Casual",
+        "base": 13087,
+        "app_count": 5981,
+        "weighted_share": 0.18112946,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "Indie",
+        "base": 13087,
+        "app_count": 8947,
+        "weighted_share": 0.25803848,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "Massively Multiplayer",
+        "base": 13087,
+        "app_count": 298,
+        "weighted_share": 0.00648623,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "RPG",
+        "base": 13087,
+        "app_count": 2631,
+        "weighted_share": 0.0682023,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "Racing",
+        "base": 13087,
+        "app_count": 508,
+        "weighted_share": 0.0121615,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "Simulation",
+        "base": 13087,
+        "app_count": 2855,
+        "weighted_share": 0.07552021,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "Sports",
+        "base": 13087,
+        "app_count": 571,
+        "weighted_share": 0.01269714,
+        "partial_year": false
+      },
+      {
+        "release_year": 2023,
+        "genre": "Strategy",
+        "base": 13087,
+        "app_count": 2584,
+        "weighted_share": 0.06972638,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "Action",
+        "base": 17821,
+        "app_count": 6996,
+        "weighted_share": 0.15167149,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "Adventure",
+        "base": 17821,
+        "app_count": 7227,
+        "weighted_share": 0.14560535,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "Casual",
+        "base": 17821,
+        "app_count": 8328,
+        "weighted_share": 0.18140688,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "Indie",
+        "base": 17821,
+        "app_count": 12674,
+        "weighted_share": 0.2742393,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "Massively Multiplayer",
+        "base": 17821,
+        "app_count": 388,
+        "weighted_share": 0.00597144,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "RPG",
+        "base": 17821,
+        "app_count": 3583,
+        "weighted_share": 0.06795456,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "Racing",
+        "base": 17821,
+        "app_count": 645,
+        "weighted_share": 0.01134231,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "Simulation",
+        "base": 17821,
+        "app_count": 3994,
+        "weighted_share": 0.07822609,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "Sports",
+        "base": 17821,
+        "app_count": 679,
+        "weighted_share": 0.01064984,
+        "partial_year": false
+      },
+      {
+        "release_year": 2024,
+        "genre": "Strategy",
+        "base": 17821,
+        "app_count": 3601,
+        "weighted_share": 0.07293273,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "Action",
+        "base": 21334,
+        "app_count": 7987,
+        "weighted_share": 0.14505294,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "Adventure",
+        "base": 21334,
+        "app_count": 8341,
+        "weighted_share": 0.14180718,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "Casual",
+        "base": 21334,
+        "app_count": 10081,
+        "weighted_share": 0.18352697,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "Indie",
+        "base": 21334,
+        "app_count": 15315,
+        "weighted_share": 0.27522683,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "Massively Multiplayer",
+        "base": 21334,
+        "app_count": 409,
+        "weighted_share": 0.00514365,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "RPG",
+        "base": 21334,
+        "app_count": 4209,
+        "weighted_share": 0.06716429,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "Racing",
+        "base": 21334,
+        "app_count": 714,
+        "weighted_share": 0.01042227,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "Simulation",
+        "base": 21334,
+        "app_count": 5240,
+        "weighted_share": 0.08608336,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "Sports",
+        "base": 21334,
+        "app_count": 832,
+        "weighted_share": 0.01154207,
+        "partial_year": false
+      },
+      {
+        "release_year": 2025,
+        "genre": "Strategy",
+        "base": 21334,
+        "app_count": 4431,
+        "weighted_share": 0.07403044,
+        "partial_year": false
+      },
+      {
+        "release_year": 2026,
+        "genre": "Action",
+        "base": 32810,
+        "app_count": 10588,
+        "weighted_share": 0.12797329,
+        "partial_year": true
+      },
+      {
+        "release_year": 2026,
+        "genre": "Adventure",
+        "base": 32810,
+        "app_count": 9897,
+        "weighted_share": 0.11157117,
+        "partial_year": true
+      },
+      {
+        "release_year": 2026,
+        "genre": "Casual",
+        "base": 32810,
+        "app_count": 16288,
+        "weighted_share": 0.19610604,
+        "partial_year": true
+      },
+      {
+        "release_year": 2026,
+        "genre": "Indie",
+        "base": 32810,
+        "app_count": 24006,
+        "weighted_share": 0.28286585,
+        "partial_year": true
+      },
+      {
+        "release_year": 2026,
+        "genre": "Massively Multiplayer",
+        "base": 32810,
+        "app_count": 629,
+        "weighted_share": 0.00549578,
+        "partial_year": true
+      },
+      {
+        "release_year": 2026,
+        "genre": "RPG",
+        "base": 32810,
+        "app_count": 5527,
+        "weighted_share": 0.05880466,
+        "partial_year": true
+      },
+      {
+        "release_year": 2026,
+        "genre": "Racing",
+        "base": 32810,
+        "app_count": 825,
+        "weighted_share": 0.00859458,
+        "partial_year": true
+      },
+      {
+        "release_year": 2026,
+        "genre": "Simulation",
+        "base": 32810,
+        "app_count": 9289,
+        "weighted_share": 0.10373511,
+        "partial_year": true
+      },
+      {
+        "release_year": 2026,
+        "genre": "Sports",
+        "base": 32810,
+        "app_count": 1138,
+        "weighted_share": 0.01116929,
+        "partial_year": true
+      },
+      {
+        "release_year": 2026,
+        "genre": "Strategy",
+        "base": 32810,
+        "app_count": 8193,
+        "weighted_share": 0.09368424,
+        "partial_year": true
+      }
+    ]
+  }
+}

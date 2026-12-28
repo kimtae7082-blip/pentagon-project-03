@@ -4,6 +4,347 @@
 
 ## [Unreleased]
 
+### DEV-01-02-R5-05~07 · 최종 콘텐츠 및 HTTPS 실행판 통합 · 2026-12-28 KST
+
+- 담당자 — 김형석 · CT / Codex 기술 지원
+- 작업 브랜치 — `feat/final-deployment-20261228`
+- 관련 업무 — DEV-07 / DEV-08 / DEV-12 / DEV-13
+- 기존 Main 기준 — `565ce46300cd3e07da58623ee88520c3509118a5`
+- R4 복구 Commit — `1c3e96155124a3ce43d7a866115419ead579413a`
+- R5-04 복구 Commit — `c90a01201d9997370d5f803117e5bbcecc99b61e`
+- 변경 목적 — 기존 R18 실제 데이터 연동 웹사이트에 최종 영상, 최신 기사 및 뉴스저널을 적용하고 모바일 사용성 결함과 GitHub Pages HTTPS 실행 호환성을 개선한다.
+
+#### 변경 파일
+
+- `CHANGELOG.md`
+- `README.md`
+- `backend/kingdom.py`
+- `run.py`
+- `frontend/kingdom-charts-2.html`
+- `frontend/assets/pentagon-news-final.mp4`
+- `frontend/assets/Article.html`
+- `frontend/assets/Article.pdf`
+- `frontend/assets/Journal.pdf`
+
+#### R5-05 · NEWS CINEMA 최종 영상 교체
+
+- 기존 뉴스 영상을 신규 최종 MP4로 교체.
+- 기존 영상 크기 46,951,321 bytes.
+- 신규 영상 크기 14,267,578 bytes.
+- 영상 용량 약 69.6% 감소.
+- 기존 영상 SHA-256 — `e98945d8dc0cb091cf5da981ac7d42c7b40736a6e269a0f34f1367be6846b105`
+- 신규 영상 SHA-256 — `3b7dd2cd5150b87b8703be84fc2884e4d84d4bf893bbe15c75c670b3c156329b`
+- run.py 영상 파일 크기 및 SHA-256 검증 상수 갱신.
+- 기존 영상 포스터, 중앙 PLAY 버튼, 대본 및 AI 제작 안내 보호.
+- 기존 GET, HEAD, HTTP Range 및 Chunk Streaming 기능 보호.
+- Backend 단계별 검증 116/116 PASS.
+- HTTP 검증 37/37 PASS.
+- 실제 브라우저 영상 재생 확인.
+- 독립 QA 영상 재생, 음향, 자막, 탐색 및 전체화면 진입·종료 PASS.
+
+#### R5-05B · 모바일 P1 결함 해결
+
+- MOB-R5-01 CLOSED — DATA LAB 기능 버튼과 배경음 버튼 겹침 해결.
+- MOB-R5-02 CLOSED — JOURNAL ARCHIVE PDF 열람·다운로드 버튼과 배경음 버튼 겹침 해결.
+- 화면 너비 768px 이하 모바일 전용 CSS 개선.
+- 하단 안전 여백 66px 및 Safe Area 대응.
+- 최소 터치 영역 44px 적용.
+- 소형 화면 내부 스크롤 대응.
+- Inline Style CSP SHA-256 갱신.
+- 모바일 수정 단계에서 기존 JavaScript 및 Script CSP 보호.
+- backend/kingdom.py PAGE_SHA256 갱신.
+- 모바일 수정 HTML SHA-256 — `7b9b42a62e75be1952fad2ae61daeb297a59849c24648e05ad658cb5276e36d7`
+
+#### 모바일 Backend 및 서버 응답 검증
+
+- 기존 실행 서버에서 구버전 HTML 응답 발견.
+- 로컬 최신 HTML과 HTTP 응답의 크기 및 SHA-256 불일치 확인.
+- 서버 재시작 후 최신 HTML 응답 및 바이트 일치 확인.
+- 모바일 수정본 HTML 크기 10,795,535 bytes.
+- Style CSP 및 기존 Script CSP 검증 PASS.
+- R18 데이터 및 신규 영상 기능 보호 확인.
+- Backend 모바일 검증 58/58 PASS.
+
+#### 모바일 독립 QA
+
+- 시험 해상도 — 320px, 375px, 390px, 430px, 768px 및 PC.
+- DATA LAB 기존 겹침 영역 44×29px에서 0px²로 개선.
+- JOURNAL ARCHIVE PDF 열람 겹침 영역 81×20px에서 0px²로 개선.
+- JOURNAL ARCHIVE 다운로드 겹침 영역 14×20px에서 0px²로 개선.
+- 전체 시험 해상도에서 대상 버튼 겹침 면적 0px² 확인.
+- 배경음 독립 작동 PASS.
+- DATA WORLD 이동 및 도시 복귀 PASS.
+- 저널 PDF 열람 및 다운로드 PASS.
+- 기존 R25 PC 9/9 및 모바일 에뮬레이션 9/9 결과는 해당 검증 기준본에 귀속하여 보존.
+- 모바일 실물 기기는 NOT TESTED.
+
+#### R5-06 · R48 콘텐츠 교체 및 R49 공식 최종본 확인
+
+- 기존 R23 기사 및 뉴스저널을 R48 공식 웹 전달본으로 교체.
+- R49 공식 인계 콘텐츠와 R48 웹 콘텐츠 3개의 SHA-256 동일성 확인.
+- 동일 파일로 확인되어 추가 교체 생략.
+- Article.html, Article.pdf 및 Journal.pdf 최종본 반영.
+- run.py 콘텐츠 파일 크기 및 SHA-256 검증값 6줄 갱신.
+- 기존 모바일 수정 HTML, R18 데이터 연동 및 신규 영상 보호.
+- 서버 재시작 및 실제 HTTP 응답 무결성 확인.
+- 독립 무결성 검증 41/41 PASS.
+- 검증값 갱신 46/46 PASS.
+- HTTP 통합시험 50/50 PASS.
+- R49 Backend 단계별 검증 합계 137/137 PASS.
+
+#### R49 콘텐츠 무결성
+
+- Article.html — 12,044 bytes
+- SHA-256 — `dcd9e3b1de9d97e5e969bff1edcd9cdf0c3d853a2e7cd96cc3377a983ff406a1`
+- Article.pdf — 327,128 bytes
+- SHA-256 — `a53438efa5ee58ccb33d654797c1a9932d49a6f55e58cabbbfe0dee2a7ccc785`
+- Journal.pdf — 895,333 bytes
+- SHA-256 — `df392f05590c33f99eb71f9c154d42db96e7bee96ec9fc065a71de3afafcc8b6`
+
+#### R49 로컬 PC 독립 QA
+
+- R51 기기별 검수 기준 LOCAL PC 8/8 PASS.
+- 전체 표본 54개 확인.
+- 2만원 이하 34개 확인.
+- 두 조건 충족 22개 및 비율 40.7%, 64.7% 확인.
+- 한국어 메뉴 조건 29개 확인.
+- 초기화 후 54개 복귀 확인.
+- 최신 기사 열람 및 자막 지원 13/22 확인.
+- 기사 PDF 2페이지 열람 및 다운로드 PASS.
+- 뉴스저널 PDF 12페이지 열람 및 다운로드 PASS.
+- 기존 검증 결과와 중복 합산하지 않음.
+
+#### R5-07 · GitHub Pages HTTPS 호환성 개선
+
+- 기존 R18 데이터 Loader의 GitHub Pages HTTPS Origin 지원.
+- 공식 프로젝트 Base Path `/pentagon-project-03/` 대응.
+- 로컬 실행 환경 및 승인된 HTTPS 경로 처리 개선.
+- 허용 주소 검증 4/4 PASS.
+- 차단 주소 검증 12/12 PASS.
+- 경로 해석 검증 28/28 PASS.
+- Inline Script CSP SHA-256 재계산 및 갱신.
+- backend/kingdom.py PAGE_SHA256 최종 갱신.
+- 기존 R18 데이터, R49 콘텐츠, 모바일 수정 및 최종 영상 보호.
+- Backend 최종 통합 검증 96/96 PASS.
+- 로컬 HTTP 통합 검증 53/53 PASS.
+
+#### 최종 실행판 무결성
+
+- Frontend HTML — 10,795,879 bytes
+- SHA-256 — `1d25f494d1097b51f4eda655601b63de6243d0c79de834c910fad6e460af888d`
+- backend/kingdom.py SHA-256 — `c681230817c48b5ff39c4bf5fb0735637dc5b16c4f374fbf18ee4fe6c554acaa`
+- run.py SHA-256 — `83bca5d67891d2cdf89ef9a30f745361deed411b2d2a444f93e8206bece793f0`
+- R18 JSON SHA-256 — `1f9553114e553a2cfc40591e88272de5c466e4a0e3273ddea632438ebdf98a7b`
+- connect.mjs SHA-256 — `4ce3e55b22eebd43f1f51a87ede25d4a93a8e6daace8128eaa874ea58556c052`
+- review_adapter.mjs SHA-256 — `48cac41e7083f6c93394c81588d1354dc6225ea156516bf6e424c2ca9b2ffaff`
+- 로컬 최종 실행 필수 자산 8개 및 Backend 파일 2개 기준 SHA-256 일치 확인.
+- 기존 R4 및 R5-04 복구 Commit 보존.
+
+#### 최종 README 및 기술 문서 갱신
+
+- 2026-12-28 R5-07 최종 통합 실행판 기준 README 갱신.
+- 기존 합성 시연판과 최신 실제 집계 데이터 실행판의 기록 구분.
+- R18 데이터 연동, R49 기사 및 뉴스저널, 최종 AI 뉴스 영상 반영.
+- 기존 삭제된 runtime/r6-reset-fix1 실행 경로 제거.
+- Python 3.12, 루트 run.py, START.cmd 및 G3 실행 방법 정비.
+- 로컬 접속 포트 8080·8081 및 Ctrl+C 종료 방법 명시.
+- 최종 웹사이트 주요 기능 9개 및 실행 파일 구성 정리.
+- Mermaid 기반 데이터·콘텐츠·웹사이트·배포 아키텍처 갱신.
+- Frontend, Backend, HTTPS, HTTP 및 독립 QA 결과 반영.
+- 모바일 P1 결함 2건 종료 및 알려진 제한사항 기록.
+- 승인된 최신 main Commit 기준 Production 배포 정책 반영.
+- 기존 프로젝트 소개, 팀원 정보, 시연 이미지 및 과거 검증 이력 보호.
+- README 변경량 261 insertions, 58 deletions.
+- README git diff --check PASS.
+- README SHA-256 — `b71cbd71ce00f751231db1805e45be7515ddee0c4c347663f7212a65bdf6e13b`
+- 김형석 직접 편집 및 CT / Codex 기술 문서 작성·검증 지원.
+
+#### GitHub 인계 및 원본 보호
+
+- PR #19 R49 인계 자료 및 R19 검수 도구 추가 파일 5개 정적 검토.
+- 기존 Frontend review_adapter.mjs와 PR #19 Adapter Git Blob 동일성 확인.
+- PR #19 검토 기준 기존 웹 실행 소스 변경 없음.
+- R51 별도 브랜치와 PR #19를 구분하여 관리.
+- R51 별도 실행 환경 자동 생성 도구 미실행.
+- 기존 .gitattributes 파일별 원본 바이트 보호 규칙 유지.
+- 루트 전달 ZIP, 원본 영상, 내부 검토 자료 및 예상 외 미추적 파일 등록 제외 대상으로 분류.
+- 기존 개발 이력과 공개용 Commit 분리 원칙 유지.
+
+#### PR #19 병합 및 최종 통합 사전 검증
+
+- 2026-12-28 KST 박찬흠 팀장 R49 기술 인계 PR #19 검토 및 Main 병합 완료.
+- PR #19 — feat: R49 final handoff and R19 offline review tools
+- 작성자 박찬흠 · 검토 및 병합 김형석 · CT / Codex 정적 코드 검토 지원.
+- 승인 리뷰 1건 및 충돌 없음 확인.
+- Merge Commit — `b961a2810a3f6406f5aa354b2f4df662dd6b1f74`
+- Main Tree — `53f641be73dc1fd73393004a0b36e060dbe0871d`
+- handoff/heum-r49/ 기술 인계 파일 5개 등록 및 Git Blob 일치 확인.
+- 기존 Frontend Adapter와 인계 Adapter 동일성 확인.
+- R51 별도 브랜치 유지.
+- R5-07 최종 로컬 복구 Commit — `ed06025b8392d3110c911efb665ecf814866517a`
+- R5-07 최종 로컬 Tree — `df9b06aa4163cd58cb08583de326a369a08206e9`
+- Remote Main 기준 등록 파일 86개 및 로컬 개발 기준 등록 파일 88개 확인.
+- git merge-tree 기반 통합 시뮬레이션 PASS.
+- 사전 통합 Tree — `00a537ce495c78afdd0e27aa93151fd811d06724`
+- 통합 시뮬레이션 기준 전체 파일 93개, Main 대비 변경 파일 13개, 삭제 0개, 충돌 0건.
+- 기존 팀원 인계 자료 및 최종 로컬 실행판의 추적 파일 보존 확인.
+- 해당 Tree는 후속 문서 및 배포 Workflow 반영 전 사전 검증 결과이다.
+- 최종 공개용 Commit, 원격 Main 반영 및 Production 배포는 별도 실행 결과로 기록한다.
+
+
+#### Git Whitespace 검사 예외
+
+- frontend/assets/Article.html 7행 trailing whitespace 확인.
+- R48/R49 공식 전달 원본에 포함된 공백으로 보고됨.
+- 공식 콘텐츠 SHA-256 보존을 위해 원본 공백 미수정.
+- 해당 경고에 따른 git diff --check 미통과를 기록.
+- 다른 변경 파일의 공백 검사는 별도 수행한다.
+
+#### 공개 승인 및 알려진 제한사항
+
+- 2026-12-28 KST 박찬흠 팀장 GitHub 등록 및 외부 배포 진행 승인 확인.
+- Feature Branch Push, PR, 교차 검수, Main 통합 및 Production 배포 진행 승인.
+- 김형석 최종 Main 통합 지시 및 공식 Repository 단일 작업 원칙 적용.
+- 기존 PUBLIC Repository 및 URL 유지.
+- Production 배포 소스는 승인된 최신 main Commit으로 제한.
+- 개별 자료의 공개 이용권 및 사실 검수 조건 유지.
+- R18 내부 검수 표시 및 공개 적격성 별도 확인.
+- 개인정보, 인증정보, API Key 및 원본 수집 데이터 공개 제외.
+- 기사 iframe 내부 인쇄 기능 제한.
+- 공식 기사 원본에 R47 및 공개 승인 전 상태 문구 잔존.
+- 모바일 실물 기기 NOT TESTED.
+- 실제 외부 HTTPS 및 Production 환경 NOT TESTED.
+- 공개 제한 자료는 별도 확인하며 필수 기능을 임의로 누락하지 않는다.
+
+#### 담당자 및 AI 지원
+
+- 김형석 — 개발 총괄, Frontend·Backend 통합, GitHub 관리 및 직접 실행.
+- CT / Codex — 설계 검토, 코드 개발 지원, 무결성 대조, QA 분석 및 Git 통합 절차 지원.
+- 단계별 검증 결과는 해당 기준본에 귀속하며 중복 합산하지 않는다.
+- 실제 Commit SHA, Push, PR, Merge 및 배포 결과는 실행 이후 별도 인계 기록에 반영한다.
+
+### DEV-01-02-R5 · 실제 데이터 및 뉴스 콘텐츠 전체 웹 통합 · 2026-12-28 KST
+
+- 담당자 — 김형석 직접 실행 및 로컬 Commit 승인 · CT / Codex 기술 지원
+- 작업 브랜치 — `feat/final-deployment-20261228`
+- 관련 업무 — DEV-07-R5-01~04 / DEV-08-R5-02~04 / DEV-12-R5-04
+- 기준 — PR #18 · `565ce46300cd3e07da58623ee88520c3509118a5`
+- R4 복구 기준 — `1c3e96155124a3ce43d7a866115419ead579413a`
+- 변경 목적 — 기존 합성 데이터 기반 웹 실행판에 실제 집계 데이터, 뉴스 기사, 뉴스저널 및 AI 뉴스 영상을 통합하고 전체 웹사이트의 로컬 실행 및 배포 준비를 지원한다.
+
+#### 변경 파일
+
+- `backend/kingdom.py`
+- `frontend/kingdom-charts-2.html`
+- `run.py`
+- `frontend/assets/Article.html`
+- `frontend/assets/Article.pdf`
+- `frontend/assets/Journal.pdf`
+- `frontend/assets/pentagon-news-final.mp4`
+- `frontend/compat/connect.mjs`
+- `frontend/compat/review_adapter.mjs`
+- `frontend/fixtures/R18_INTERNAL_REVIEW.json`
+- `CHANGELOG.md`
+- `.gitattributes`
+
+#### R5-01 · NEWS CINEMA 실제 영상 연동
+
+- 최종 AI 뉴스 MP4 영상 연동.
+- 영상 대본 및 AI 제작 안내 제공.
+- 영상 재생 제어 및 배경음 관리 기능 적용.
+- Frontend 검증 31/31 PASS.
+
+#### R5-02 · Backend 영상 제공 기능
+
+- MP4 GET 및 HEAD 요청 지원.
+- HTTP Range 요청에 대한 206 및 416 응답 처리.
+- 영상 파일 무결성 검증 및 Chunk Streaming 적용.
+- Backend HTTP 검증 37/37 PASS.
+
+#### R5-03 · NEWS CINEMA 사용자 경험 개선
+
+- 실제 영상 29초 지점의 대표 장면을 포스터로 적용.
+- 중앙 PLAY 버튼 및 영상 재진입 기능 적용.
+- 전체화면 재생 기능 개선.
+- Frontend 검증 41/41 PASS.
+- Backend 단계별 검증 106/106 PASS.
+- NEWS CINEMA 독립 QA PASS.
+
+#### R5-04 · 실제 분석 데이터 및 뉴스 콘텐츠 통합
+
+- R18 실제 집계 JSON 및 R20 데이터 Adapter 연결.
+- DATA WORLD C01~C08 실제 집계 데이터 연결.
+- CHOICE WORLD 실제 데이터 기반 조건 필터 적용.
+- NEWS STUDIO R23 기사 HTML 및 기사 PDF 연동.
+- JOURNAL ARCHIVE 최종 12페이지 뉴스저널 PDF 연동.
+- DATA LAB 실제 데이터 안내 반영.
+- CITIZEN VOICES 콘텐츠 수정.
+- Backend 내부 검수용 승인 자산 HTTP 제공 및 파일별 무결성 검증 적용.
+- Frontend 검증 75/75 PASS.
+- Backend 단계별 검증 198/198 PASS.
+- HTTP Integration 68/68 PASS.
+- 단계별 검증 결과는 중복 가능성이 있어 단순 합산하지 않는다.
+
+#### 무결성 검증
+
+- Frontend SHA-256 — `48f6251a5a91a52e2ec883be263a314d4d9f61989327701ed407fe96a42ea5b4`
+- Backend SHA-256 — `f28c127d3a5d6854dc039b9c708442bd53917f8b42adac5d4372d22a01bc36c3`
+- run.py SHA-256 — `f6a4500e2851d4b4722ccc115b02899dedbc77c360738bce7b53931c12cdeb91`
+- R18 JSON SHA-256 — `1f9553114e553a2cfc40591e88272de5c466e4a0e3273ddea632438ebdf98a7b`
+- MP4 SHA-256 — `e98945d8dc0cb091cf5da981ac7d42c7b40736a6e269a0f34f1367be6846b105`
+- 로컬 실행 필수 파일 10개 존재 확인 및 기준 해시 5개 일치 확인.
+
+#### 기존 기능 및 원본 보호
+
+- 기존 R4 복구 Commit 및 PR #18 기준 이력 유지.
+- 기존 G3 실행 구조 및 합성 데이터 파일 보존.
+- 기존 START.cmd 및 루트 run.py 실행 방식 유지.
+- 원본 R20 및 R23 전달 ZIP은 별도 보존하며 Git 등록 대상에서 제외한다.
+- 기존 GitHub Repository 주소 및 PUBLIC 상태 유지.
+- Git 자동 줄바꿈 변환(CRLF/LF)으로 인한 SHA-256 불일치를 방지하기 위해 Article.html, connect.mjs 및 review_adapter.mjs에 파일별 원본 바이트 보존 규칙을 적용했다.
+
+#### 알려진 제한사항 및 미검증 범위
+
+- Browser Integration — PARTIAL.
+- R5-ART-01 — OPEN.
+- R5-CANVAS-01 — P2.
+- PDF 실제 다운로드 — NOT TESTED.
+- 최종 독립 통합 QA — PENDING.
+- 외부 HTTPS 및 Production 환경 — NOT TESTED.
+- R18 데이터 상태 — `scope=team_internal_review`, `runtime_ready=false`, `publication_approved=false`.
+- 내부 검수용 데이터 및 콘텐츠의 외부 공개 승인은 별도로 관리한다.
+
+#### 승인 및 실행 기록
+
+- 김형석 승인 범위 — R5 전체 실행판 로컬 Git 체크포인트 확보.
+- 실행 방식 — 김형석이 공식 Repository에서 VS Code 및 PowerShell을 이용하여 직접 진행.
+- AI 지원 — CT / Codex 변경 범위 검토, 무결성 확인 지원, CHANGELOG 작성 및 Git 통합 절차 안내.
+- GitHub Push 및 외부 공개는 박찬흠 팀장 승인 대기.
+- PR 생성, Main Merge 및 실제 배포는 승인과 검증 이후 진행한다.
+- 실제 Commit SHA 및 Push·PR·Merge 결과는 실행 이후 별도 인계 기록에 남긴다.
+
+
+### DEV-01-02-R4 · GitHub Pages 배포 호환성 정정 · 2026-12-28 KST
+
+- 김형석 승인 및 직접 실행 · CT / Codex 기술 지원 · `feat/final-deployment-20261228`
+- 관련 업무 — DEV-07-R4 / DEV-08-R4 / DEV-12-R4
+- 기준 — PR #18 · `565ce46300cd3e07da58623ee88520c3509118a5`
+- 변경 파일 — `frontend/kingdom-charts-2.html`, `backend/kingdom.py`, `CHANGELOG.md`
+- 변경 목적 — 기존 로컬 합성 실행판을 보호하면서 GitHub Pages HTTPS 및 프로젝트 하위 경로의 정적 호스팅 호환성을 개선했다.
+- Frontend — 문서 기준 상대경로 및 Base Path 처리, GitHub Pages HTTPS Origin 지원, 허용 Entry 및 Manifest 경로 제한, Inline Script CSP SHA-256 갱신.
+- Backend — 변경된 HTML에 맞게 `PAGE_SHA256` 한 줄 갱신. 기존 무결성 검증 정책 유지.
+- 기존 Synthetic JSON, Manifest, Schema v2, `run.py`, `START.cmd` 및 G3 실행 구조 보존. 신규 DB·API·Dependency 추가 없음.
+- 기술 소스 변경 — 2 files, +9 / -4. CHANGELOG 변경량 제외.
+- Frontend Static Integrity 15/15 PASS. Backend 단계별 검증 59/59 PASS. Local HTTP 200 및 HTML 응답 바이트 일치 확인.
+- 독립 QA 수용 — 2026-12-28 12:19 KST · 07_QA_TESTING_02.
+- 독립 검증 — Repository 10/10 PASS, HTTP 및 내장 데이터 17/17 PASS, WORLD 진입 6/6 PASS, C01~C08 8/8 PASS, C01 표시값 10/10 MATCH, CHOICE 조건 및 초기화 6/6 PASS, G3 초기 HTTP 요청 9/9 PASS, R4 서버 재시작 PASS.
+- 신규 제품 결함 0건. 기존 QA-R1-01 OPEN 유지. 기존 검증 결과와 중복 합산하지 않음.
+- Frontend SHA-256 — `a179c40b56282cf88b43c60d891bc2814ebeb91588e0024370802314bc104199`
+- Backend SHA-256 — `6b396bd8ae7627b29fe1c0a69c2e1cfe516a02973720f9897583505174b67c06`
+- 제한사항 — 실제 외부 HTTPS 및 Production 환경 NOT TESTED. 실데이터 및 최종 미디어 미적용. G4/G5/G6/G7 HOLD 유지.
+- 승인 범위 — R4 로컬 변경 기록 및 Local Commit. Push·PR·Merge·Deployment는 별도 승인 대상이다. 실제 Commit SHA 및 이후 Git 실행 결과는 별도 실행 이력에 기록한다.
+
+
 ### DEV-01/02-CHOICE-DIMENSIONS · 2026-12-24 KST
 
 - 김형석 로컬 통합 요청 · 김태윤 전달본 · CT / Codex 지원 · `feat/full-synthetic-runtime-v02`
