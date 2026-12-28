@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-PAGE_SHA256 = "720ad247bc1b1d3b2b44c18c94f468a787b18540c3341621e9fe68fe35833a17"
+PAGE_SHA256 = "d2228515c36cc9e23c5fc55be4696cf64ac412b8fe086a4f6fff3fda212d6139"
 
 
 def verified_page(path: Path, manifest: bytes, chart_path: str, data: bytes) -> bytes:

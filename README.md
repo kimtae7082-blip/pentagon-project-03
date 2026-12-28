@@ -5,12 +5,19 @@
 > **게임은 많아졌는데, 우리의 선택권도 넓어졌을까?**  
 > Steam 데이터로 살펴보는 게임 시장 변화와 한국 소비자의 선택 환경.
 
-| 프로젝트 기간 | 내부 시연판 | 공개 저장소 | 운영 배포 |
+| 프로젝트 기간 | 최종 웹 실행판 | GitHub | 운영 배포 |
 | --- | --- | --- | --- |
-| 2026.12.14–12.29 (KST) · 72시간 | RESET FIX1 · 내부 발표용 APPROVED | PUBLIC · PR #6/#8/#9/#10/#11 MERGED · Main Source Integration COMPLETE | HOLD |
+| 2026.12.14–12.29 · 72시간 | R5-07 로컬 통합 검증 완료 | PUBLIC · Main 통합 준비 | 진행 승인 확보 · 배포 전 |
 
-> **v0.2 REVIEW · 2026-12-24 KST**  
-> Internal Presentation Edition은 김형석 승인 범위의 내부 발표용 APPROVED이며 RESET FIX1 기술 동결 상태입니다. 공개 GitHub 저장소의 코드 통합과 공개 실행판은 별개입니다. PR #6·#8·#9는 develop에 병합됐습니다. PR #10·#11도 MERGED이며 Main Source Integration은 COMPLETE입니다. DEV-12 Scoped Technical Integration QA는 PASS, Overall Integration Readiness 및 R6 Overall QA는 PARTIAL입니다. main 소스 통합은 공개 실행판·실데이터·운영 배포 승인을 의미하지 않습니다.
+> **Final Integration · 2026-12-28 KST**
+>
+> Steam 집계 데이터 기반 인터랙티브 시각화, 선택 조건 필터, R49 기사·뉴스저널 및 최종 AI 뉴스 영상을 통합했습니다.
+>
+> Frontend HTTPS 호환성 구현 및 Backend 최종 기술 검증을 완료했습니다. 실제 외부 HTTPS 및 모바일 실기기 검증은 별도 진행합니다.
+
+**빠른 실행** — Python 3.12 환경에서 저장소 루트의 `python run.py` 또는 Windows `START.cmd`를 실행합니다.
+
+[변경 이력](CHANGELOG.md)
 
 ## 01. Project Overview — 프로젝트 소개
 
@@ -145,31 +152,96 @@ INTRO에서 연구 질문을 소개하고 MAIN CITY를 중심으로 여섯 개�
 
 조회 중심 서비스에서는 사전 생성·검증된 정적 데이터 전달을 우선합니다. Backend Foundation은 데이터 검증과 Snapshot 생성에 집중하고 FastAPI의 상태 확인 기능을 유지합니다. 내부 웹 시연판에 운영 API 서버나 관계형 DB는 필수 의존성이 아닙니다.
 
-### Architecture: 구현·검증 경로와 후속 승인 경로
+### Architecture — 최종 웹사이트 시스템 구성
 
 ```mermaid
 flowchart TD
-    subgraph Internal["내부 합성 구현 및 검증"]
-        S["합성 입력 - 별도 관리"] --> V["Python Backend<br/>로딩 / Schema 검증"]
-        V --> M["Manifest v1 + Snapshot<br/>Schema v1 또는 v2"]
-        M --> A["Frontend Adapter<br/>버전 / SHA-256 / 형식 검증"]
-        A --> W["R6 내부 시연판<br/>C01-C08 / Choice / Worlds"]
-        H["FastAPI GET /health<br/>독립 상태 확인"]
+
+    subgraph DATA["01 · DATA & ANALYTICS"]
+        A["Steam 데이터 수집 및 정제"]
+        B["R18 집계 JSON"]
+        C["Power BI 분석 및 교차 검수"]
+        A --> B
+        A --> C
     end
-    subgraph Review["실데이터 및 편집 검수 - 별도 승인"]
-        R["Steam 자료<br/>출처 / 이용권 / 자격 검수"] -.-> C["CLEAN / ANALYSIS<br/>공통 집계 기준"]
-        C -.-> B["Power BI"]
-        C -.-> N["기사 / 영상 / 저널"]
-        B -.-> P["수치 일치 / 사람 검수 / 공개 승인"]
-        N -.-> P
-        P -.-> M
+
+    subgraph CONTENT["02 · NEWS CONTENT"]
+        D["R49 뉴스 기사 HTML / PDF"]
+        E["R49 뉴스저널 PDF"]
+        F["최종 AI 뉴스 영상 MP4"]
     end
-    W -.-> Q["공개 적격 소스 선별 및 PR 검수"]
-    Q -.-> E["Public Edition<br/>BLOCKED"]
-    E -.-> D["운영 배포<br/>HOLD"]
+
+    subgraph WEB["03 · INTERACTIVE WEBSITE"]
+        G["데이터 Adapter 및 SHA-256 검증"]
+        H["DATA WORLD · C01~C08"]
+        I["CHOICE WORLD · 조건별 필터"]
+        J["NEWS STUDIO"]
+        K["NEWS CINEMA"]
+        L["JOURNAL ARCHIVE"]
+        M["DATA LAB"]
+        N["MAIN CITY · 통합 인터랙티브 웹"]
+
+        G --> H
+        G --> I
+        G --> M
+        H --> N
+        I --> N
+        J --> N
+        K --> N
+        L --> N
+        M --> N
+    end
+
+    B --> G
+    D --> J
+    E --> L
+    F --> K
+
+    subgraph RELEASE["04 · VALIDATION & DEPLOYMENT"]
+        O["Python 로컬 HTTP 서버"]
+        P["Frontend / Backend / 독립 QA"]
+        Q["공개 적격성 및 파일 무결성 검토"]
+        R["GitHub Main 통합"]
+        S["GitHub Actions"]
+        T["GitHub Pages · HTTPS"]
+        U["PC 및 모바일 운영 검증"]
+
+        O --> P
+        P --> Q
+        Q -.-> R
+        R -.-> S
+        S -.-> T
+        T -.-> U
+    end
+
+    N --> O
 ```
 
-실선은 합성 개발 및 검증 범위를, 점선은 목표 연결 또는 승인 필요 경로를 나타냅니다. `/health`는 별도의 상태 확인이며, 실데이터 제공 API나 운영 시스템의 동작을 증명하지 않습니다.
+실선은 현재 구현 및 검증에 사용한 주요 연결 구조입니다. 점선은 GitHub 통합과 운영 배포 이후 확인할 절차입니다.
+
+#### 시스템 구성
+
+| 구성 요소 | 기술 및 역할 |
+| --- | --- |
+| Data | Steam 집계 데이터 및 R18 JSON |
+| Analytics | Power BI 분석 및 수치 교차 검수 |
+| Frontend | HTML, CSS, JavaScript, Three.js |
+| Backend | Python 로컬 HTTP 서버 |
+| Data Adapter | JSON 구조 및 데이터 무결성 검증 |
+| Security | SHA-256, CSP, 허용 Origin 및 경로 검증 |
+| Media | HTML5 Video 및 HTTP Range 지원 |
+| Documents | 기사 HTML, 기사 PDF, 뉴스저널 PDF |
+| Version Control | Git 및 GitHub |
+| Production | 승인된 main Commit 기반 GitHub Actions 및 GitHub Pages 배포 준비 |
+
+#### 운영 환경 구분
+
+- LOCAL — Python HTTP 서버를 통한 전체 웹사이트 실행 및 검증.
+- PRODUCTION — 승인된 최신 main Commit에서 정적 실행 자산을 구성하여 HTTPS 배포.
+- 기존 합성 데이터 검증 환경과 실제 집계 데이터 검수 환경을 구분합니다.
+- FastAPI 상태 확인 기능은 별도 개발 기반으로 유지합니다.
+- 운영 환경의 외부 HTTPS 접속 및 실제 기기 검증은 배포 이후 진행합니다.
+
 
 ### Backend Foundation & data connection
 
@@ -326,26 +398,52 @@ pentagon-project-03/
 | frontend/js/data-loader.js | 공통 데이터 loader |
 | frontend/js/world-model.js | 공통 모델·조건 계산 |
 
-Backend에서 B01/B02의 별도 CHANGELOG, B04 analytics_inspection.py, B11 snapshot.py, B12 synthetic_v2.py, B13 test_data_serving.py, B14 test_data_serving_v2.py는 이번 등록 대상에서 제외하고 기존 내부 파일을 보존합니다. 공개 범위에는 Snapshot 생성기와 내부 데이터 테스트 전체가 포함되지 않습니다. 각 소스 Commit에는 해당 Branch의 Root CHANGELOG 기록이 필요하며, 문서 Branch의 기록만으로 대신하지 않습니다.
+### 개발 이력 및 현재 실행 기준
 
-R6 재빌드는 기존 build.py로 frozen ALIGN 입력을 생성한 뒤 RESET FIX1 patch.py를 별도 출력 위치에서 적용해야 합니다. build.py 단독 실행은 이전 Reset 동작을 생성합니다. 기존 도구·입력·HTML은 내부 재현 경로이며 이번 최종 8개/5개 등록 범위에 포함되지 않습니다.
-
-공개본에는 미승인 이미지, 원시·실데이터, 합성 Fixture, 내부 QA ZIP, 생성된 R6 HTML, 승인되지 않은 뉴스 콘텐츠를 포함하지 않습니다. 파일 단위 공개 적격성 및 의존성 검토 결과에 따라 전체 실행판은 BLOCKED로 유지합니다.
+- 기존 Backend Foundation과 Frontend 호환 모듈의 개발 이력은 보존합니다.
+- 2026-12-24 내부 합성 시연판은 이전 개발 단계의 기준입니다.
+- 2026-12-28 최종 통합 실행판은 R5-07 기준입니다.
+- 실제 실행 파일과 데이터 및 콘텐츠 구성은 아래 설치 및 실행 항목을 확인하세요.
+- 공개 적격성, 자료 이용권 및 최종 배포 검증은 별도로 관리합니다.
 
 ## 09. Getting Started — 설치 및 실행
 
 ### 팀 공동 실행 방법 · Python 3.12
 
-**기본 실행판은 KINGDOM CHARTS 2와 CHOICE DIMENSIONS를 포함합니다.** Windows에서 루트의 `START.cmd`를 열거나 저장소 루트에서 `python run.py`를 실행합니다. ENTER → DATA WORLD에서 야간 왕국과 C01 촛불을 확인하세요. 종료는 Ctrl+C입니다.
+**기본 실행판은 R5-07 최종 통합 웹사이트입니다.**
 
-- CHOICE WORLD에서 선택 가능(물), 확정 제외(용암), 미확인(자수정 동굴) 섬을 누르면 분류 근거가 열립니다. Esc로 돌아갑니다. WebGL을 사용할 수 없으면 큐브와 한 줄 설명이 표시됩니다. [Three.js r160 라이선스](frontend/THREE-LICENSE.txt)
-- 기본 화면은 `frontend/kingdom-charts-2.html`입니다. Backend는 검토한 통합 HTML의 SHA-256도 검사합니다. 화면을 수정하면 인라인 CSP와 `backend/kingdom.py`의 PAGE_SHA256을 함께 검토하세요. 서버 시작 시 `backend/kingdom.py`가 내장 Manifest와 차트 데이터를 Backend의 합성 v2 생성 결과와 대조합니다. 화면은 검증된 내장 데이터를 사용합니다. FastAPI와 DB는 필요하지 않습니다.
-- 기존 모듈형 G3는 `python run.py --g3`로 실행합니다. G3 모듈 수정은 독립 HTML에 자동 반영되지 않습니다.
-- 기존 발표용 RESET FIX1은 `python runtime/r6-reset-fix1/run.py`로 실행하며 Enter로 종료합니다.
+| 실행 기능 | 명령 또는 주소 |
+| --- | --- |
+| Windows 실행 | `START.cmd` 더블클릭 |
+| PowerShell 실행 | `python run.py` |
+| 브라우저 자동 실행 해제 | `python run.py --no-browser` |
+| 기존 G3 실행 | `python run.py --g3` |
+| 기본 접속 주소 | `http://127.0.0.1:8080/` |
+| 대체 접속 주소 | `http://127.0.0.1:8081/` |
+| 서버 종료 | `Ctrl + C` |
 
-기본판과 G3는 터미널에 출력된 127.0.0.1 주소(8080 또는 8081)를 사용합니다. 두 포트가 모두 사용 중이면 이전 시연 서버 하나를 직접 종료하세요. 자동으로 브라우저를 열지 않으려면 `--no-browser`를 추가하세요. 합성 수치는 실제 시장 분석에 사용할 수 없습니다.
+- 저장소 루트에서 실행합니다.
+- 터미널에 표시되는 실제 접속 주소를 사용합니다.
+- 기본 HTML은 `frontend/kingdom-charts-2.html`입니다.
+- Backend는 실행 HTML 및 연결 자산의 무결성을 검증합니다.
+- HTML 수정 시 Inline CSP와 PAGE_SHA256을 함께 검토합니다.
+- 기본 실행에는 별도의 FastAPI 서버나 관계형 DB가 필요하지 않습니다.
+- HTML 파일을 직접 열지 않고 로컬 HTTP 서버를 이용합니다.
+- [Three.js r160 라이선스](frontend/THREE-LICENSE.txt)
 
-팀원은 최신 develop에서 업무별 브랜치를 만들고 CHANGELOG에 변경 사항을 기록한다. develop 대상 PR과 동료 검수 후 main 통합은 별도 승인한다.
+#### 최종 웹사이트 주요 기능
+
+| 화면 | 주요 기능 |
+| --- | --- |
+| MATRIX INTRO | 웹사이트 진입 및 인트로 건너뛰기 |
+| MAIN CITY | 인터랙티브 도시 및 콘텐츠 이동 |
+| CITIZEN VOICES | 시민 의견 콘텐츠 |
+| DATA WORLD | C01~C08 데이터 시각화 |
+| CHOICE WORLD | 예산 및 한국어 메뉴 조건 탐색 |
+| NEWS STUDIO | R49 기사 열람 및 PDF 다운로드 |
+| NEWS CINEMA | 최종 AI 뉴스 영상, 대본 및 재생 제어 |
+| JOURNAL ARCHIVE | 12페이지 뉴스저널 열람 및 다운로드 |
+| DATA LAB | 데이터 기준 및 분석 방법 안내 |
 
 ### A. 공개 저장소 조회
 
@@ -358,28 +456,36 @@ git branch -a
 git status --short --branch
 ```
 
-기본 Clone의 main에서 관리 문서·데이터 품질 보조 도구·Backend Health 및 Schema 검증 소스·Frontend 호환 모듈을 확인할 수 있습니다. 승인 main/develop은 같은 Tree이며 이 개발 기반은 완전한 내부 R6 실행판이 아닙니다. 내부 실행판의 HTML·Fixture·미디어·실행기·재현 도구는 공개 등록 범위 밖입니다. Clone만으로 전체 R6나 내부 Backend 데이터 테스트를 실행할 수 있다는 의미가 아니며, 의존성 설치 및 신규 환경 실행 검증은 별도입니다.
+최종 실행판은 승인된 main Commit과 실제 등록된 실행 파일을 기준으로 확인합니다. 기존 개발 환경에서는 작업 중인 파일을 덮어쓰지 않도록 주의합니다.
 
-### B. 승인된 내부 합성 웹 시연판 (Windows / Offline)
+### B. 최종 통합 웹사이트 실행 구조
 
-내부 권한이 있는 팀원의 별도 전달 패키지용입니다. 공개 다운로드 또는 공개 배포 링크는 제공하지 않습니다.
+| 파일 | 역할 |
+| --- | --- |
+| `run.py` | 로컬 HTTP 서버 및 자산 무결성 검증 |
+| `START.cmd` | Windows 실행기 |
+| `backend/kingdom.py` | 통합 HTML 무결성 검증 |
+| `frontend/kingdom-charts-2.html` | 최종 인터랙티브 웹사이트 |
+| `frontend/compat/connect.mjs` | 데이터 연결 모듈 |
+| `frontend/compat/review_adapter.mjs` | R18 집계 데이터 검증 |
+| `frontend/fixtures/R18_INTERNAL_REVIEW.json` | Steam 실제 집계 데이터 |
+| `frontend/assets/Article.html` | R49 뉴스 기사 |
+| `frontend/assets/Article.pdf` | 뉴스 기사 PDF |
+| `frontend/assets/Journal.pdf` | 12페이지 뉴스저널 |
+| `frontend/assets/pentagon-news-final.mp4` | 최종 AI 뉴스 영상 |
 
-- 기준: ALIGN-01-RESET-01 FIX1 동결본.
-- 패키지는 승인된 별도 폴더에 전체 해제합니다. 실행기와 HTML을 같은 디렉터리에 유지합니다.
-- Python 3 및 Chromium 계열 브라우저가 필요합니다. 실행기는 Python 표준 라이브러리의 로컬 HTTP 서버를 사용하며 인터넷 또는 API Key가 필요하지 않습니다.
-- 아래 중 하나를 실행합니다.
+#### 실행 및 검증 시 주의사항
 
-```powershell
-.\START.cmd
-# 또는
-python run.py
-```
+- Python 3.12 환경을 기준으로 개발 및 검증했습니다.
+- 로컬 서버가 실행되는 동안 PowerShell 터미널을 유지합니다.
+- 웹사이트 수정 후에는 서버를 재시작하고 브라우저 캐시를 갱신합니다.
+- HTML, 데이터 및 콘텐츠 파일의 SHA-256 무결성을 확인합니다.
+- 실제 집계 데이터와 기존 합성 검증 데이터를 구분합니다.
+- 개별 콘텐츠의 이용권과 외부 공개 적격성은 별도로 관리합니다.
 
-기본 주소 `http://127.0.0.1:8080/`, 포트 점유 시 `http://127.0.0.1:8081/`입니다. 터미널의 실행 URL을 확인하고 시연 중에는 서버를 유지합니다. 종료는 터미널에서 Enter입니다. HTML 직접 열기는 v2 데이터 로딩 보안 조건과 맞지 않을 수 있습니다.
+#### 이전 개발 버전
 
-- 복구: 기존 서버를 정상 종료 → 동일 실행기 재시작 → 승인된 동일 ZIP을 새 디렉터리에 재해제. 이전 Reset 결함이 있는 버전으로 최신 데이터 동작을 대체하지 않습니다.
-- 동결 HTML SHA-256: `f7071532f6c9526f2717dc13395e5444c61a49bde3cf8fe43433b71be26d363e`. 이 식별자는 내부 시연판 기준이며 공개 소스 Commit SHA가 아닙니다.
-- Windows START.cmd 정상 실행·종료는 수정 전 기준에서 독립 확인됐으며 FIX1 실행기 바이트는 동일합니다. FIX1에서 START.cmd 자체를 새로 재시험한 기록은 아닙니다.
+2026-12-24 RESET FIX1은 예비발표 당시의 내부 합성 시연판입니다. 해당 버전의 개발 및 검증 이력은 CHANGELOG와 Git 이력에 보존합니다.
 
 ### C. Backend Health Foundation (조건부)
 
@@ -452,7 +558,7 @@ Health 실행에는 backend/__init__.py, backend/main.py, backend/requirements.t
 
 [PR #10](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/10)은 `docs/develop-integration-status` → `develop` 문서 PR이며 MERGED입니다. 기존 DEV-INTEG-DOC-01 및 R1의 실제 실행·리뷰·승인 이력은 PR #10에서 확인합니다. main 소스 통합의 최종 Merge 증거는 PR #11에서 확인합니다. 신규 문서 작업 DEV-01/02-POST-RELEASE-DOC-01의 후속 실행·승인 이력은 해당 작업 PR이 생성된 뒤 그 PR에서 확인하며, 이 README만으로 해당 작업의 Stage·Commit·Push·Merge 완료를 판단하지 않습니다.
 
-이 결과는 위 역사적 Backend·Web Adapter·RESET FIX1 QA와 합산하지 않습니다. R6 Overall QA는 PARTIAL, Public Edition Runtime은 BLOCKED이며 Real Data Integration 및 Production Deployment는 HOLD입니다.
+위 결과는 2026-12-23~24 당시 Backend, Web Adapter 및 RESET FIX1의 검증 이력입니다. 최신 R5-07 통합 검증 결과는 14. Current Status & Limitations 항목에서 확인할 수 있습니다. 각 단계의 검증 결과는 중복 합산하지 않습니다.
 
 ### Defect & Fix
 
@@ -473,8 +579,10 @@ RESET FIX1 독립 시험은 Windows/Chrome 159, 1440×900 Reduced Motion, 별도
 
 - 약 5분 웹 시연 영상은 실제 웹 기능과 개발 성과를 기록하기 위한 별도 최종 산출물입니다.
 - 약 1분 AI 뉴스 영상은 기사·데이터·장면표·대본 및 AI 생성 표시를 포함하는 뉴스 콘텐츠입니다.
-- 기사·영상·저널의 실제 내용, 재생·열람 및 출처·이용권·수치 일치는 최신 승인 산출물을 인수한 다음 확인합니다.
-- 공개 승인된 시연 URL, 영상, 웹 이미지 또는 데이터 다운로드 링크가 확정되지 않았으므로 제공하지 않습니다.
+- R49 기사 HTML, 기사 PDF 2페이지 및 뉴스저널 PDF 12페이지의 로컬 열람과 다운로드를 확인했습니다.
+- 최종 AI 뉴스 영상의 재생, 음향, 자막, 탐색 및 전체화면 기능을 확인했습니다.
+- 콘텐츠별 이용권 및 재배포 적격성은 별도로 관리합니다.
+- 운영 웹사이트 URL은 실제 Production 배포와 외부 접속 검증 이후 기록합니다.
 
 ## 12. GitHub Workflow — 공개 저장소 운영
 
@@ -545,6 +653,101 @@ Steam 관련 수집·관측 자료의 출처, 수집일, 관측 조건, 기준 �
 - 지역 필터는 검증된 지역 자료 또는 강사가 승인한 대체 기준을 따릅니다. 한국 지역 원화 조건의 실제 공개는 자료 검증이 선행됩니다.
 - 데이터 누락 후 재진입 차단은 독립적으로 NOT TESTED입니다. 물리 모바일, Safari/Firefox, 기타 기기, 최종 실제 MP4/오디오, 장시간 성능, 실데이터 및 전체 공개 앱 실행은 후속 검증 대상입니다.
 - PUBLIC 저장소와 동결된 내부 시연판을 혼동하지 않습니다. 공개 승인된 R6 실행판과 Production URL은 없습니다.
+
+### Final Integration Status · 2026-12-28 KST
+
+TEAM PENTAGON은 실제 집계 데이터 기반 인터랙티브 웹사이트와 뉴스 콘텐츠의 로컬 통합 및 기술 검증을 완료했습니다.
+
+#### 주요 개발 성과
+
+| 영역 | 최종 개발 상태 |
+| --- | --- |
+| DATA WORLD | R18 집계 데이터 및 C01~C08 시각화 구현 |
+| CHOICE WORLD | 예산 및 한국어 메뉴 조건 필터 구현 |
+| NEWS STUDIO | R49 기사 HTML 및 PDF 연동 |
+| NEWS CINEMA | 최종 AI 뉴스 영상 및 대본 연동 |
+| JOURNAL ARCHIVE | 12페이지 뉴스저널 연동 |
+| DATA LAB | 데이터 기준 및 분석 방법 안내 |
+| Backend | 파일 무결성 검증 및 로컬 HTTP 제공 |
+| Security | SHA-256, CSP 및 허용 Origin 검증 |
+| Mobile | P1 결함 2건 해결 |
+| HTTPS | GitHub Pages 및 프로젝트 하위 경로 호환 구현 |
+
+#### 최종 기술 검증 결과
+
+| 검증 항목 | 결과 |
+| --- | --- |
+| R5-04 Frontend | 75/75 PASS |
+| R5-04 Backend | 198/198 PASS |
+| 최종 영상 Backend | 116/116 PASS |
+| 영상 HTTP | 37/37 PASS |
+| 모바일 Backend | 58/58 PASS |
+| R49 Backend | 137/137 PASS |
+| R49 HTTP | 50/50 PASS |
+| R49 로컬 PC 독립 QA | 8/8 PASS |
+| R25 PC 조건 검증 | 9/9 PASS |
+| R25 모바일 에뮬레이션 | 9/9 PASS |
+| HTTPS 허용 주소 | 4/4 PASS |
+| HTTPS 차단 주소 | 12/12 PASS |
+| 프로젝트 경로 해석 | 28/28 PASS |
+| R5-07 최종 Backend | 96/96 PASS |
+| 최종 로컬 HTTP | 53/53 PASS |
+
+각 검증 결과는 해당 개발 단계와 기준본에 귀속하며 중복 합산하지 않습니다.
+
+#### 모바일 사용성 개선
+
+- MOB-R5-01 CLOSED — DATA LAB 기능 버튼 겹침 해결.
+- MOB-R5-02 CLOSED — 뉴스저널 PDF 열람 및 다운로드 버튼 겹침 해결.
+- 320px, 375px, 390px, 430px, 768px 및 PC 검증.
+- 대상 버튼 겹침 면적 0px² 확인.
+- 모바일 Safe Area 및 최소 터치 영역 44px 적용.
+
+#### 실제 콘텐츠 검증
+
+- 전체 가격·언어 표본 54개.
+- 2만원 이하 조건 34개.
+- 한국어 메뉴 지원 조건 29개.
+- 두 조건 충족 22개.
+- 전체 표본 대비 40.7%.
+- 예산 충족 표본 대비 64.7%.
+- 기사 PDF 2페이지 열람 및 다운로드 확인.
+- 뉴스저널 PDF 12페이지 열람 및 다운로드 확인.
+- 최종 뉴스 영상 재생, 음향, 자막, 탐색 및 전체화면 확인.
+
+위 수치는 해당 분석 표본 기준이며 Steam 전체 시장을 대표하지 않습니다.
+
+#### GitHub 및 Production 배포 정책
+
+- 공식 Repository PUBLIC 상태 및 기존 URL 유지.
+- 2026-12-28 팀장 GitHub 통합 및 외부 배포 진행 승인 확보.
+- 승인된 최신 main Commit에서만 운영 배포.
+- Feature Branch, develop 및 별도 gh-pages 브랜치 배포 금지.
+- GitHub Actions 기반 정적 배포 준비.
+- Remote main SHA와 실제 배포 Commit 일치 여부 검증.
+- 배포 후 실제 외부 HTTPS 환경에서 PC 및 모바일 교차 검수.
+
+#### 알려진 제한사항
+
+| 항목 | 상태 |
+| --- | --- |
+| 모바일 실물 기기 | NOT TESTED |
+| 실제 Production HTTPS | NOT TESTED |
+| 장시간 운영 안정성 | 추가 검증 필요 |
+| 기사 iframe 내부 인쇄 | 기능 제한 |
+| 기사 원본 공개 상태 안내 문구 | 정정 검토 필요 |
+| 실데이터 최종 적격 본편 수 | 별도 확인 |
+| 개별 데이터 및 미디어 이용권 | 자료별 확인 필요 |
+| Power BI 최종 동등성 | 별도 검수 관리 |
+
+기술 검증 결과와 원천 자료의 이용권 및 외부 공개 적격성은 별도로 관리합니다.
+
+---
+
+### Historical Status · 2026-12-24
+
+아래 내용은 2026년 12월 24일 당시의 개발 및 승인 이력입니다. 현재 상태는 위의 2026-12-28 최종 통합 기록을 기준으로 확인합니다.
+
 
 ## 15. Final Delivery — 일정 및 후속 검토
 

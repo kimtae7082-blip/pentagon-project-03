@@ -40,3 +40,9 @@
 
 # Preserve the frozen R6 launcher checksum across platforms.
 runtime/r6-reset-fix1/START.cmd -text
+
+# Preserve R5 integrity-verified assets across platforms.
+frontend/assets/Article.html -text !eol
+frontend/compat/connect.mjs -text
+frontend/compat/review_adapter.mjs -text
+frontend/compat/public_adapter.mjs -text
