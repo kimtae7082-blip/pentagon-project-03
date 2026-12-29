@@ -5,7 +5,7 @@
 > **게임은 많아졌는데, 우리의 선택권도 넓어졌을까?**  
 > Steam 데이터로 살펴보는 게임 시장 변화와 한국 소비자의 선택 환경.
 
-[**웹사이트 접속 — Google Cloud Run**](https://pentagon-project-03-526679508535.asia-northeast3.run.app/) · [사용자 매뉴얼](#user-manual) · [시연 영상](#website-demo) · [기술 문서](#technical-docs) · [변경 이력](CHANGELOG.md)
+[**웹사이트 접속 — Google Cloud Run**](https://pentagon-project-03-526679508535.asia-northeast3.run.app/) · [사용자 매뉴얼](#user-manual) · [전체 매뉴얼 MD](PENTAGON_WEBSITE_USER_MANUAL_20261229_v1.2_FINAL_REVIEW.md) · [시연 영상](#website-demo) · [기술 문서](#technical-docs) · [변경 이력](CHANGELOG.md)
 
 **Live URL:** [https://pentagon-project-03-526679508535.asia-northeast3.run.app/](https://pentagon-project-03-526679508535.asia-northeast3.run.app/)
 
@@ -14,7 +14,7 @@
 | 2026.12.14–12.29 · 72시간 | 2017–2026 (2026 부분 연도) | 2026.12.29 HTTPS 접속 확인 · 자료 공개 적격성 별도 검수 |
 
 **Final integration · 2026.12.29 KST**  
-**README 통합본 v1.2 · README 신규 표시 자료 외부 공개 승인 확보 보고 / GitHub 반영 대기**  
+**README 통합본 v1.2 · PR #21 문서 병합 완료 / 신규 화면 이미지 보완안(2026.12.29)**  
 도시를 탐색하며 데이터 시각화, 소비자 선택 조건, 뉴스 기사, AI 뉴스 영상, 뉴스저널 및 데이터 검증 정보를 연결하는 인터랙티브 데이터 저널리즘 웹 플랫폼입니다.
 
 > **자료 해석 및 이용 안내:** 현재 서비스는 HTTPS로 접속 가능하나 R18 집계 데이터에는 내부 검수 프로필과 `publication_approved=false`가 유지됩니다. 기술적 접근 가능 여부는 자료의 외부 공개·재배포 승인이나 최종 데이터 적격성 인증을 뜻하지 않습니다. 화면의 수치는 조사 범위와 분모를 확인하여 해석하세요.
@@ -29,7 +29,7 @@
 - [11. 저장소 구조](#repository) · [12. 실행](#getting-started) · [13. QA](#testing) · [14. GitHub·배포](#workflow)
 - [15. 출처·권리·보안](#rights) · [16. 산출물·기술 문서](#technical-docs) · [17. 상태·한계](#status) · [18. 개발 이력·인계](#history)
 
-> 통합 패키지 안내: 본문과 이미지, 영상, 모든 도식은 하나의 README 안에서 연결됩니다. ZIP을 해제하면 이미지·영상은 상대 경로로 표시됩니다. 2026.12.29 개발 담당자가 신규 매뉴얼 캡처 32장 및 README 수록 자료의 외부 공개 승인을 확보했다고 보고했습니다. 이 승인은 README에 표시되는 자료 범위이며 R18 원천 자료 재배포 또는 운영 배포의 추가 승인으로 확대하지 않습니다. 코드·기술 문서 상대 링크는 공식 저장소에서 연결되며, 이 ZIP에는 전체 코드·문서를 복제하지 않습니다.
+> 문서 패키지 안내: README와 [전체 사용자 매뉴얼](PENTAGON_WEBSITE_USER_MANUAL_20261229_v1.2_FINAL_REVIEW.md)은 동일한 이미지 폴더를 참조합니다. 새 화면 기록 및 매뉴얼용 주석·QR은 `docs/assets/manual-review/`에 배치하는 보완안이며 기존 Showcase 이미지와 시연 영상은 보존합니다. 2026.12.29 개발 담당자가 신규 매뉴얼 캡처 32장 및 README 수록 자료의 외부 공개 승인을 확보했다고 보고했습니다. 이 승인은 README에 표시되는 자료 범위이며 R18 원천 자료 재배포 또는 운영 배포의 추가 승인으로 확대하지 않습니다. 코드·기술 문서 상대 링크는 공식 저장소에서 연결되며, 이 ZIP에는 전체 코드·문서를 복제하지 않습니다.
 
 <a id="overview"></a>
 
@@ -211,7 +211,7 @@ MATRIX INTRO에서 연구 질문을 만나고, CYBERPUNK CITY에서 시민 문�
 
 ## 06. Website User Manual — 웹사이트 사용자 매뉴얼
 
-2026.12.29 사용자 매뉴얼 v1.2의 주요 이용 절차를 README 안에서 바로 확인할 수 있도록 정리했습니다. 06~07절에 신규 캡처 32장을 배치했으며, 각 접이식 화면 기록을 펼쳐 확인합니다. 개발 담당자가 신규 캡처 32장의 README 수록 및 외부 공개 승인을 확보했다고 보고했습니다. GitHub 실제 반영 및 렌더링 검증은 후속 작업입니다.
+2026.12.29 사용자 매뉴얼 v1.2의 주요 이용 절차를 README 안에서 바로 확인할 수 있도록 정리했습니다. 06~07절에 신규 캡처 32장을 배치했으며, 각 접이식 화면 기록을 펼쳐 확인합니다. 개발 담당자가 신규 캡처 32장의 README 수록 및 외부 공개 승인을 확보했다고 보고했습니다. PR #21에서 README와 전체 매뉴얼 MD가 Main에 병합되었습니다. 12.29 GitHub 화면에서 일부 Markdown·Mermaid 및 기존 Showcase는 정상 표시됐으나 신규 캡처 경로 누락(404)이 확인됐습니다. [전체 사용자 매뉴얼](PENTAGON_WEBSITE_USER_MANUAL_20261229_v1.2_FINAL_REVIEW.md)과 README가 `docs/assets/manual-review/`를 공유하도록 보완하며, 후속 PR 화면에서 이미지 전체와 링크를 재검수합니다.
 
 ### 1. 처음 이용할 때
 
@@ -788,9 +788,9 @@ pentagon-project-03/
 | `frontend/assets/Journal.pdf` | 뉴스저널 |
 | `frontend/assets/pentagon-news-final.mp4` | AI 뉴스 영상 |
 | `docs/assets/screenshots/` · `docs/assets/demo/` | 기존 README Showcase |
-| `docs/assets/manual-review/` | README 수록 승인 보고된 신규 화면 기록 32장; 저장소 반영 예정 |
+| `docs/assets/manual-review/` | 문서 전용 이미지 보완 범위: 원본 화면 32장 + 주석 화면 6장 + 접속 QR 1장; 후속 PR 실제 반영 및 렌더링 확인 필요 |
 
-> 위 저장소 트리는 12.29 main 기준 핵심 경로만 발췌한 것입니다. 이 통합 ZIP은 실행 소스 전체가 아니라 README와 표시 자료 묶음입니다. 실제 코드 및 기술 문서는 공식 저장소에서 확인합니다.
+> 위 저장소 트리는 12.29 소스 통합 기준 핵심 경로만 발췌한 것입니다. 이번 문서 보완은 실행 소스 전체가 아니라 README·사용자 매뉴얼·CHANGELOG 및 표시 자료만 대상으로 합니다. 실제 코드 및 기술 문서는 공식 저장소에서 확인합니다.
 
 <a id="getting-started"></a>
 
@@ -1033,16 +1033,17 @@ PR #6의 2026-12-21 R9B 기록은 당시 상태로 보존합니다. 당시 paylo
 
 | 항목 | 관측 및 상태 |
 | --- | --- |
-| 원격 main | `97677b588996728319364a804c90401414f5aca9` |
-| main Tree | `1e3ee61ca41d0a1ddfa279326e8f842bb51df740` |
+| 배포용 소스 Main (PR #20, 당시 기준) | `97677b588996728319364a804c90401414f5aca9` |
+| 문서 반영 Main (PR #21, 보완안 작성 기준) | `7c5e21afa368866205e68ee495865713aa689830` |
+| PR #20 당시 main Tree | `1e3ee61ca41d0a1ddfa279326e8f842bb51df740` |
 | 원격 develop | `5394eb3868a083dc8b874eb7634e081180964c78` |
 | develop Tree | `9899d79baa735ea606bd8c6f5c511326f290d918` |
-| 최신 main PR | [PR #20](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/20) |
+| 소스 통합 PR / 문서 PR | [PR #20](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/20) / [PR #21](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/21) (MERGED) |
 | 운영 주소 | [Cloud Run · HTTPS](https://pentagon-project-03-526679508535.asia-northeast3.run.app/) |
 | 운영 HTML | GET / 200; 소스 HTML과 SHA가 다름, 확인된 두 구성 차이와 이미지 digest 검증 범위 별도 |
 | GitHub Pages | 12.28 호환 및 준비 대상, 현재 Production URL은 Cloud Run으로 확인 |
 
-12.28 기존 기록에는 팀장의 GitHub 통합·외부 배포 진행 승인 확보가 기재되어 있습니다. 해당 승인이 모든 개별 데이터·미디어의 재배포 권리를 보장하지는 않습니다. 배포 기록은 Commit, 데이터 버전, URL, revision·image digest, 롤백 대상, QA, 승인과 함께 관리합니다. 이 통합 문서 작업에서는 GitHub 브랜치·Commit·Push·PR·Merge·배포를 수행하거나 변경하지 않았습니다. 12.29 확인한 main은 최종 소스이고 develop은 이전 소스입니다. 최신 main 기준 문서 전용 PR 예외 운영은 별도 승인 후 진행할 예정입니다. 직접 Push/Merge 및 운영 배포는 하지 않습니다.
+12.28 기존 기록에는 팀장의 GitHub 통합·외부 배포 진행 승인 확보가 기재되어 있습니다. 해당 승인이 모든 개별 데이터·미디어의 재배포 권리를 보장하지는 않습니다. 배포 기록은 Commit, 데이터 버전, URL, revision·image digest, 롤백 대상, QA, 승인과 함께 관리합니다. PR #21은 김형석이 문서 전용 브랜치에서 직접 Commit·Push·PR 생성·병합한 기록이며, PR #20 대비 변경 파일은 README와 매뉴얼 MD 두 개뿐입니다. GitHub에 등록된 별도 리뷰 기록은 확인되지 않았으며 오프라인 리뷰·승인 여부는 별도 기록으로 확인해야 합니다. 이 후속 보완안 제작은 GitHub나 운영 배포를 변경하지 않았습니다. 후속 변경은 팀 검토·승인 후 문서 전용 PR로 진행합니다.
 
 <a id="rights"></a>
 
@@ -1091,14 +1092,14 @@ Steam 관련 수집·관측 자료의 출처, 수집일, 관측 조건, 기준 �
 | [FACT_CHECK.md](docs/FACT_CHECK.md) | 수치·근거 검토 |
 | [QA_GUIDE.md](docs/QA_GUIDE.md) · [QA_REPORT.md](docs/QA_REPORT.md) | 검증 재현 및 결과 |
 | [R49 인계 문서](handoff/heum-r49/README.md) | 기사·저널 관련 인계 |
-| [사용자 매뉴얼](#user-manual) | 웹 조작·필터·차트·모바일 및 문제 해결 |
+| [사용자 매뉴얼 요약](#user-manual) · [전체 사용자 매뉴얼 MD](PENTAGON_WEBSITE_USER_MANUAL_20261229_v1.2_FINAL_REVIEW.md) | 웹 조작·필터·차트·모바일 및 문제 해결 |
 
 ### 제출 패키지 실물 및 범위 확인
 
 | 검토 항목 | 확인 내용 |
 | --- | --- |
 | 최종 산출물 ZIP v0.2 | 32개 파일, ZIP CRC 통과, manifest 31/31 일치 |
-| 소스 ZIP | 94/94 Git blob 바이트 일치 (12.29 main 기준) |
+| 소스 ZIP | 94/94 Git blob 바이트 일치 (12.29 PR #20 당시 Main 기준) |
 | 산출물 관리 v0.4 | 17개 유형, 7개 제출 묶음 매핑 |
 | 사용자 매뉴얼 v1.2 | 12.29 화면 기록과 단계별 사용법을 본 문서 06~07절에 통합 |
 | 개발·검수 기록 | 12.21~24 합성/R6 및 12.28 R5, 12.29 접근 확인의 범위 구분 |
@@ -1117,11 +1118,11 @@ Steam 관련 수집·관측 자료의 출처, 수집일, 관측 조건, 기준 �
 | G3 합성 검증 | PASS (기존) | 합성 v1/v2 및 R6 별도 범위 |
 | R18 실제 집계 연동 | 기술 연결 확인 / REVIEW REQUIRED | 자료 자체의 공개, 최종 적격 수 승인 아님 |
 | BI·웹·콘텐츠 동등성 | 추가 검토 필요 | 최종 PBIX·기사·영상 수치 전수 검증 |
-| GitHub main | 12.29 소스 기준 확인 | develop과 서로 다른 Tree |
+| GitHub main | PR #21 MERGED (12.29) | PR #20 대비 문서 2개 변경, 실행 코드 변경 없음 |
 | 운영 HTTPS | HTTP GET 200 확인 | 전체 장시간 운영·revision / digest 검증 아님 |
 | 전체 QA | PARTIAL | 단계별 PASS 외의 미검증 항목 보존 |
 | README 신규 표시 자료 외부 공개 | 승인 확보 보고 (12.29) | 신규 캡처 32장 및 README 수록 승인 범위 |
-| GitHub README 반영 / 실제 렌더링 | 대기 / NOT TESTED | 문서 전용 브랜치·PR 및 GitHub Markdown/Mermaid 실제 화면 확인 예정 |
+| GitHub README 반영 / 실제 렌더링 | PR #21 MERGED / PARTIAL | 화면상 일부 Markdown·Mermaid 정상, 기존 Showcase 9개 자산 존재 확인, 신규 캡처 경로 누락 404; 이미지·링크 전체 검수는 후속 PR |
 | R18 원천 자료 외부 공개 | 자료별 별도 승인 필요 | R18 publication_approved=false 유지 |
 | 최종 발표·제출 | 별도 확인 | 일정과 제출 완료를 혼동하지 않음 |
 
@@ -1150,7 +1151,8 @@ Steam 관련 수집·관측 자료의 출처, 수집일, 관측 조건, 기준 �
 | 12.25–28 | 실제 집계·R49 기사·AI 영상·저널, R5 모바일·보안·HTTPS 경로 호환; 로컬 기술 검수 |
 | 12.29 | PR #20 main 기준 소스, 산출물 무결성, Cloud Run HTTPS 응답 및 사용자 매뉴얼 화면 기록 |
 | 12.29 | README v1.2: 신규 캡처 및 README 수록 자료의 외부 공개 승인 확보 보고 반영; 배포 주소 상단 명시 |
-| 12.29 이후 | GitHub 문서 전용 PR·실제 렌더링 검증; 원천 자료별 최종 공개 승인·발표/제출 근거 및 전체 운영 QA |
+| 12.29 | 문서 PR #21 Main 병합; 변경 파일 2개, 이미지 누락 확인; PR #21 병합 SHA `7c5e21afa368866205e68ee495865713aa689830` |
+| 12.29 이후 | 공통 이미지 폴더 보완 후 Markdown·Mermaid 및 링크 재검수; 원천 자료별 최종 공개 승인·발표/제출 근거 및 전체 운영 QA |
 
 12.24 당시 G4 실제 데이터·G5 BI는 HOLD였고 Public Edition 및 Production은 BLOCKED/HOLD 상태였습니다. 이후 기술 구현 및 실제 HTTPS 응답 확인은 시점이 다른 기록이며, 과거 승인 상태를 소급 변경하지 않습니다.
 
@@ -1158,13 +1160,14 @@ Steam 관련 수집·관측 자료의 출처, 수집일, 관측 조건, 기준 �
 
 - [x] README 통합 및 신규 화면 32장·수록 자료 외부 공개 승인 확보 보고 반영.
 - [x] 운영 배포 주소를 README 상단·사용자 매뉴얼·배포 정보에 명시.
-- [ ] 승인된 현재 main과 develop 상태, 변경 범위 및 Allowlist를 재확인. 기존 작업 브랜치와 작업 파일 보존.
-- [ ] 문서 전용 브랜치 기준(최신 main 대상 PR 예외) 승인 후 기존 저장소의 `README.md` 경로를 유지하고 승인된 화면만 추가. CHANGELOG 기록 → 검수 → 승인된 브랜치/Commit/Push/PR.
+- [x] PR #21 Main 병합 및 PR #20 대비 문서 2개 변경 확인. 기존 작업 브랜치와 나머지 커밋은 백업에 보존.
+- [ ] 후속 PR 시점의 Main SHA·변경 파일 Allowlist 및 팀원 리뷰·승인 재확인.
+- [ ] 신규 화면·주석 이미지·QR의 공개 범위 확인 후 문서 전용 브랜치에서 기존 README.md 경로 유지, 공통 이미지 추가 및 CHANGELOG 기록 → 검수 → Commit/Push/PR.
 - [ ] GitHub 실제 Markdown·Mermaid 렌더링 및 이미지 41장·시연 링크 표시 확인. 작성자 외 팀원 검토와 승인 전 Merge 금지.
 - [ ] 데이터 최종 적격 수, 실제 이용권, BI·웹·기사·영상 수치 및 분모, 실기기·운영 검증 기록 보완.
 - [ ] 실제 발표·최종 제출 여부, 승인된 릴리스 Commit·배포 revision·롤백 기준을 인계 자료에 기록.
 
-이번 통합본은 기존 첨부 README의 기술·검증 이력과 신규 사용자 매뉴얼, 최종 산출물 검수 근거 및 개발 담당자의 공개 승인 확보 보고를 통합한 문서입니다. 신규 GitHub 반영 완료 또는 실제 렌더링 검증 완료 기록은 아닙니다. 사람의 판단·검수·승인을 AI로 대체하지 않습니다.
+이 문서는 기존 기술·검증 이력과 PR #21의 실제 병합 기록, 신규 이미지 누락 확인 및 후속 보완 범위를 구분해 기록합니다. 본 보완안의 실제 GitHub 반영 및 전체 이미지·Mermaid 렌더링 검증은 아직 완료되지 않았습니다. 사람의 판단·검수·승인을 AI로 대체하지 않습니다.
 
 **TEAM PENTAGON — Evidence before conclusions.**  
 **BUILD. VERIFY. DEMONSTRATE. DELIVER.**

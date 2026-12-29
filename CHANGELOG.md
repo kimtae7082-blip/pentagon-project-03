@@ -4,6 +4,68 @@
 
 ## [Unreleased]
 
+### DEV-01/02-DOC-21-R1 · PR #21 문서 병합 기록 및 이미지 경로 보완안 · 2026-12-29 KST
+
+- 작업자 — 김형석(문서 병합 실행) · CT(ChatGPT, 사후 원격 검증 및 보완 패키지 작성 지원).
+- PR #21 — [docs: update final README and add website user manual v1.2](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/21).
+- PR #20 Main 기준 — `97677b588996728319364a804c90401414f5aca9`.
+- PR #21 병합 Main SHA — `7c5e21afa368866205e68ee495865713aa689830`.
+- 원격 비교 — PR #20 대비 PR #21 변경 파일 2개(README.md 수정, 사용자 매뉴얼 MD 추가), 1,880 additions / 461 deletions. 기타 파일 변경 0개. 문서 Commit과 Merge Commit 2개가 Main 이력에 추가됨. GitHub 등록 리뷰 0건; 오프라인 리뷰·사람 승인 여부는 별도 확인.
+- 발견 사항 — 사용자 제공 12.29 GitHub 화면에서 Markdown·표 및 일부 Mermaid, 기존 Showcase 정상 표시; 신규 README 이미지 깨짐 확인. API로 대표 신규 경로 및 폴더 404 확인. 별도 매뉴얼은 루트 assets/ 참조로 신규 자산 경로 미존재.
+- 목적 — README와 사용자 매뉴얼의 신규 이미지 참조를 하나의 공통 문서 자산 폴더에 통일하고, PR #21 실제 반영 기록을 정정한다.
+- 신규 보완 범위 — 아래 42개 파일(3개 문서 수정 + 39개 신규 이미지). 기존 Showcase 9개와 시연 영상 및 실행 코드·데이터·GCP 설정은 변경하지 않는다.
+- 이미지 원본 — 이전 v1.2 이미지 포함 ZIP(사용자 승인으로 재사용); SHA-256 `4a462846b4051a7f469e2c7de191dd75209e6c3bee70c66a09db48e8935ebf34`.
+- 사전 검증 — 원격 기준 문서 Git blob SHA 3/3 일치; 원본 ZIP CRC PASS, 매뉴얼 원문은 줄바꿈 정규화 후 원격 MD와 동일; 신규 이미지 39/39 원본 바이트 일치 및 이미지 디코딩/경로 검증 PASS; README 42회(41개 고유), 매뉴얼 38회(37개 고유) 이미지 참조 중 신규 공통 자산 참조 모두 해소(패키지 기준). 기존 Showcase 9개 고유 자산의 원격 존재 확인.
+- 변경 제안 — 현재 기준 Main에서 별도 문서 브랜치 `docs/manual-image-fix-20261229` 생성 후 승인된 범위만 Stage. 이번 패키지 작성 자체는 GitHub Commit/Push/PR/Merge/Cloud Run 재배포를 수행하지 않았다.
+- 권리 및 승인 — 신규 32개 캡처·README 수록 자료의 외부 공개 승인 확보 보고는 기존 기록을 따른다. 주석 6개·QR 포함 공개 범위의 최종 확인, 작성자 외 팀원 리뷰 및 후속 PR 병합 승인은 대기. R18 원천 데이터 공개 및 개별 자료 재배포권과 구분.
+- 남은 검증 — 후속 PR의 실제 GitHub Markdown/Mermaid/전체 이미지·링크 표시 및 통합 검수. 전체 운영 QA·실기기·발표/최종 제출 확인과 별도. 최종 Commit SHA/PR URL/병합 결과는 실제 실행 후 기록.
+
+#### 변경 파일 (후속 보완안)
+
+- `README.md`
+- `PENTAGON_WEBSITE_USER_MANUAL_20261229_v1.2_FINAL_REVIEW.md`
+- `CHANGELOG.md`
+- `docs/assets/manual-review/manual_qr.png`
+- `docs/assets/manual-review/shot_00.jpg`
+- `docs/assets/manual-review/shot_00_annotated.jpg`
+- `docs/assets/manual-review/shot_01.jpg`
+- `docs/assets/manual-review/shot_02.jpg`
+- `docs/assets/manual-review/shot_03.jpg`
+- `docs/assets/manual-review/shot_04.jpg`
+- `docs/assets/manual-review/shot_05.jpg`
+- `docs/assets/manual-review/shot_06.jpg`
+- `docs/assets/manual-review/shot_06_annotated.jpg`
+- `docs/assets/manual-review/shot_07.jpg`
+- `docs/assets/manual-review/shot_08.jpg`
+- `docs/assets/manual-review/shot_09.jpg`
+- `docs/assets/manual-review/shot_09_annotated.jpg`
+- `docs/assets/manual-review/shot_10.jpg`
+- `docs/assets/manual-review/shot_10_annotated.jpg`
+- `docs/assets/manual-review/shot_11.jpg`
+- `docs/assets/manual-review/shot_12.jpg`
+- `docs/assets/manual-review/shot_13.jpg`
+- `docs/assets/manual-review/shot_14.jpg`
+- `docs/assets/manual-review/shot_15.jpg`
+- `docs/assets/manual-review/shot_15_annotated.jpg`
+- `docs/assets/manual-review/shot_16.jpg`
+- `docs/assets/manual-review/shot_17.jpg`
+- `docs/assets/manual-review/shot_18.jpg`
+- `docs/assets/manual-review/shot_19.jpg`
+- `docs/assets/manual-review/shot_20.jpg`
+- `docs/assets/manual-review/shot_21.jpg`
+- `docs/assets/manual-review/shot_22.jpg`
+- `docs/assets/manual-review/shot_23.jpg`
+- `docs/assets/manual-review/shot_24.jpg`
+- `docs/assets/manual-review/shot_25.jpg`
+- `docs/assets/manual-review/shot_26.jpg`
+- `docs/assets/manual-review/shot_27.jpg`
+- `docs/assets/manual-review/shot_28.jpg`
+- `docs/assets/manual-review/shot_29.jpg`
+- `docs/assets/manual-review/shot_30.jpg`
+- `docs/assets/manual-review/shot_31.jpg`
+- `docs/assets/manual-review/shot_31_annotated.jpg`
+
+
 ### DEV-01-02-R5-05~07 · 최종 콘텐츠 및 HTTPS 실행판 통합 · 2026-12-28 KST
 
 - 담당자 — 김형석 · CT / Codex 기술 지원

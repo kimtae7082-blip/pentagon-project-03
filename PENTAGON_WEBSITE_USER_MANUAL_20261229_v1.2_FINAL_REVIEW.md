@@ -6,9 +6,9 @@
 
 **2026-12-29 KST · v1.2 FINAL REVIEW · 김형석 / TEAM PENTAGON**
 
-원본 PDF 34페이지의 Markdown 변환본입니다. 이미지까지 보려면 함께 제공되는 ZIP을 풀고 Markdown 문서와 assets 폴더를 같은 위치에 유지하세요.
+원본 PDF 34페이지의 Markdown 변환본입니다. GitHub 저장소에서 README와 동일한 `docs/assets/manual-review/` 이미지 폴더를 참조합니다. 오프라인 열람도 이 상대 경로 구조를 유지하세요. 본문 및 수치는 원본 v1.2를 보존했습니다.
 
-![실제 메인 도시 · CYBERPUNK CITY](assets/shot_10.jpg)
+![실제 메인 도시 · CYBERPUNK CITY](docs/assets/manual-review/shot_10.jpg)
 
 *실제 메인 도시 · CYBERPUNK CITY 12.29 10:24:59*
 
@@ -20,7 +20,7 @@ DIGITAL EXPERIENCE GUIDE · FINAL REVIEW
 
 **공개 웹사이트**: [https://pentagon-project-03-526679508535.asia-northeast3.run.app/](https://pentagon-project-03-526679508535.asia-northeast3.run.app/)
 
-![공개 웹사이트 QR 코드](assets/manual_qr.png)
+![공개 웹사이트 QR 코드](docs/assets/manual-review/manual_qr.png)
 
 **QR로 바로 접속**
 
@@ -147,7 +147,7 @@ CYBERPUNK CITY 시민 문답 · 48개 질문 / EXIT → INTRO
 
 설치할 프로그램 없이 인터넷 브라우저에서 웹사이트에 접속합니다.
 
-![실제 인트로 화면](assets/shot_09.jpg)
+![실제 인트로 화면](docs/assets/manual-review/shot_09.jpg)
 
 *실제 인트로 화면 12.29 10:24:45*
 
@@ -175,7 +175,7 @@ CYBERPUNK CITY 시민 문답 · 48개 질문 / EXIT → INTRO
 
 프로젝트의 핵심 질문을 읽고 도시로 들어갑니다.
 
-![인트로 화면](assets/shot_09_annotated.jpg)
+![인트로 화면](docs/assets/manual-review/shot_09_annotated.jpg)
 
 *인트로 화면 12.29 10:24:45*
 
@@ -198,7 +198,7 @@ CYBERPUNK CITY 시민 문답 · 48개 질문 / EXIT → INTRO
 
 6개 간판이 각 기능의 입구입니다. 원하는 곳으로 바로 이동하세요.
 
-![메인 도시의 월드 간판](assets/shot_10_annotated.jpg)
+![메인 도시의 월드 간판](docs/assets/manual-review/shot_10_annotated.jpg)
 
 *메인 도시의 월드 간판 12.29 10:24:59*
 
@@ -225,11 +225,11 @@ CYBERPUNK CITY 시민 문답 · 48개 질문 / EXIT → INTRO
 
 시민을 만나거나 하단 문답 버튼으로 연구 질문과 답변을 탐색합니다.
 
-![연구 질문을 보여주는 가상 시민 안내](assets/shot_11.jpg)
+![연구 질문을 보여주는 가상 시민 안내](docs/assets/manual-review/shot_11.jpg)
 
 *연구 질문을 보여주는 가상 시민 안내 12.29 10:25:25*
 
-![데이터 수집 주제의 질문 안내](assets/shot_12.jpg)
+![데이터 수집 주제의 질문 안내](docs/assets/manual-review/shot_12.jpg)
 
 *데이터 수집 주제의 질문 안내 12.29 10:25:32*
 
@@ -252,7 +252,7 @@ CYBERPUNK CITY 시민 문답 · 48개 질문 / EXIT → INTRO
 
 LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및 평가를 8개 차트로 이해합니다.
 
-![연도별 출시 후보 · 공통 조작 화면](assets/shot_15_annotated.jpg)
+![연도별 출시 후보 · 공통 조작 화면](docs/assets/manual-review/shot_15_annotated.jpg)
 
 *연도별 출시 후보 · 공통 조작 화면 12.29 10:26:21*
 
@@ -338,11 +338,11 @@ LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및
 
 매년 Steam에서 확인된 출시 후보 게임은 얼마나 되는가?
 
-![촛불 높이 = 연도별 출시 후보 수](assets/shot_15.jpg)
+![촛불 높이 = 연도별 출시 후보 수](docs/assets/manual-review/shot_15.jpg)
 
 *촛불 높이 = 연도별 출시 후보 수 12.29 10:26:21*
 
-![2026년 촛불을 선택한 상세창](assets/shot_16.jpg)
+![2026년 촛불을 선택한 상세창](docs/assets/manual-review/shot_16.jpg)
 
 *2026년 촛불을 선택한 상세창 12.29 10:26:32*
 
@@ -363,11 +363,11 @@ LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및
 
 해마다 어떤 핵심 장르의 비중이 큰가?
 
-![연도별 색상 누적 비중(%)](assets/shot_17.jpg)
+![연도별 색상 누적 비중(%)](docs/assets/manual-review/shot_17.jpg)
 
 *연도별 색상 누적 비중(%) 12.29 10:26:41*
 
-![2026년 장르별 가중 비중](assets/shot_18.jpg)
+![2026년 장르별 가중 비중](docs/assets/manual-review/shot_18.jpg)
 
 *2026년 장르별 가중 비중 12.29 10:26:52*
 
@@ -388,11 +388,11 @@ LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및
 
 한국 스토어에서 관측한 유료 게임은 어느 가격대에 많은가?
 
-![책 더미 높이 = 구간별 유료 게임 수](assets/shot_19.jpg)
+![책 더미 높이 = 구간별 유료 게임 수](docs/assets/manual-review/shot_19.jpg)
 
 *책 더미 높이 = 구간별 유료 게임 수 12.29 10:27:03*
 
-![첫 가격 구간 1–9,999원 · 11개](assets/shot_20.jpg)
+![첫 가격 구간 1–9,999원 · 11개](docs/assets/manual-review/shot_20.jpg)
 
 *첫 가격 구간 1–9,999원 · 11개 12.29 10:27:09*
 
@@ -413,11 +413,11 @@ LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및
 
 선택 DLC를 더 구매하면 최초 비용은 어떻게 달라지는가?
 
-![열기구 높이 = 본편 및 선택 DLC 가격](assets/shot_21.jpg)
+![열기구 높이 = 본편 및 선택 DLC 가격](docs/assets/manual-review/shot_21.jpg)
 
 *열기구 높이 = 본편 및 선택 DLC 가격 12.29 10:27:18*
 
-![경로 3의 최초 합계 77,000원](assets/shot_22.jpg)
+![경로 3의 최초 합계 77,000원](docs/assets/manual-review/shot_22.jpg)
 
 *경로 3의 최초 합계 77,000원 12.29 10:27:26*
 
@@ -438,11 +438,11 @@ LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및
 
 한국어 메뉴·자막·음성 기능을 각각 얼마나 지원하는가?
 
-![등불 = 지원·미지원·미확인](assets/shot_23.jpg)
+![등불 = 지원·미지원·미확인](docs/assets/manual-review/shot_23.jpg)
 
 *등불 = 지원·미지원·미확인 12.29 10:27:34*
 
-![한국어 메뉴 지원 상세](assets/shot_24.jpg)
+![한국어 메뉴 지원 상세](docs/assets/manual-review/shot_24.jpg)
 
 *한국어 메뉴 지원 상세 12.29 10:27:40*
 
@@ -463,11 +463,11 @@ LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및
 
 출시 연도로 묶어 관측한 한국어 지원 비율의 차이를 봅니다.
 
-![깃발 = 출시연도별 한국어 지원율](assets/shot_25.jpg)
+![깃발 = 출시연도별 한국어 지원율](docs/assets/manual-review/shot_25.jpg)
 
 *깃발 = 출시연도별 한국어 지원율 12.29 10:27:49*
 
-![2025년 출시작 상세 · 24.85%](assets/shot_26.jpg)
+![2025년 출시작 상세 · 24.85%](docs/assets/manual-review/shot_26.jpg)
 
 *2025년 출시작 상세 · 24.85% 12.29 10:27:57*
 
@@ -488,11 +488,11 @@ LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및
 
 동일 조건으로 수집한 리뷰에서 리뷰 수와 긍정률의 관계를 살펴봅니다.
 
-![구슬 = 게임 1개 · 가로축 로그 눈금](assets/shot_27.jpg)
+![구슬 = 게임 1개 · 가로축 로그 눈금](docs/assets/manual-review/shot_27.jpg)
 
 *구슬 = 게임 1개 · 가로축 로그 눈금 12.29 10:28:07*
 
-![예시 게임의 긍정률 상세 · 95.18%](assets/shot_28.jpg)
+![예시 게임의 긍정률 상세 · 95.18%](docs/assets/manual-review/shot_28.jpg)
 
 *예시 게임의 긍정률 상세 · 95.18% 12.29 10:28:13*
 
@@ -513,11 +513,11 @@ LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및
 
 2만 원 이하와 한국어 메뉴 지원 조건을 각각 또는 함께 비교합니다.
 
-![전체 54 · 예산 34 · 메뉴 29 · 두 조건 22](assets/shot_29.jpg)
+![전체 54 · 예산 34 · 메뉴 29 · 두 조건 22](docs/assets/manual-review/shot_29.jpg)
 
 *전체 54 · 예산 34 · 메뉴 29 · 두 조건 22 12.29 10:28:24*
 
-![한국어 메뉴 조건 상세 · 53.7%](assets/shot_30.jpg)
+![한국어 메뉴 조건 상세 · 53.7%](docs/assets/manual-review/shot_30.jpg)
 
 *한국어 메뉴 조건 상세 · 53.7% 12.29 10:28:32*
 
@@ -538,7 +538,7 @@ LOST KINGDOM · 게임 시장의 공급, 다양성, 가격, 언어 접근성 및
 
 PIXEL PLANET · 예산과 한국어 메뉴 조건을 직접 적용해 소비자 선택권의 변화를 체험합니다.
 
-![두 조건을 모두 켠 결과](assets/shot_06_annotated.jpg)
+![두 조건을 모두 켠 결과](docs/assets/manual-review/shot_06_annotated.jpg)
 
 *두 조건을 모두 켠 결과 12.29 10:31:21*
 
@@ -574,7 +574,7 @@ PIXEL PLANET · 예산과 한국어 메뉴 조건을 직접 적용해 소비자 
 
 > R18 실제 배포 JSON의 4개 조합 · 브라우저 UI에서 수치 재확인
 
-![실제 화면 · 가격+메뉴 두 조건](assets/shot_06.jpg)
+![실제 화면 · 가격+메뉴 두 조건](docs/assets/manual-review/shot_06.jpg)
 
 *실제 화면 · 가격+메뉴 두 조건 12.29 10:31:21*
 
@@ -684,11 +684,11 @@ PIXEL PLANET · 예산과 한국어 메뉴 조건을 직접 적용해 소비자 
 
 THE WASTELAND · 데이터 분석의 의미와 소비자 선택 환경을 기사 형식으로 이해합니다.
 
-![기사 목록 · 뉴스 스튜디오](assets/shot_13.jpg)
+![기사 목록 · 뉴스 스튜디오](docs/assets/manual-review/shot_13.jpg)
 
 *기사 목록 · 뉴스 스튜디오 12.29 10:25:41*
 
-![기사 읽기 · 본문 및 관련 차트](assets/shot_14.jpg)
+![기사 읽기 · 본문 및 관련 차트](docs/assets/manual-review/shot_14.jpg)
 
 *기사 읽기 · 본문 및 관련 차트 12.29 10:25:51*
 
@@ -711,7 +711,7 @@ THE WASTELAND · 데이터 분석의 의미와 소비자 선택 환경을 기사
 
 DREAM WORLD · 같은 연구의 핵심 메시지를 약 1분 AI 뉴스 영상과 대본으로 만납니다.
 
-![영상관 · 플레이어와 정보 버튼](assets/shot_31_annotated.jpg)
+![영상관 · 플레이어와 정보 버튼](docs/assets/manual-review/shot_31_annotated.jpg)
 
 *영상관 · 플레이어와 정보 버튼 12.29 10:28:57*
 
@@ -780,11 +780,11 @@ SCENE 01–06의 내레이션을 제공합니다. 제목 아래 본문을 스크
 
 TOY UNIVERSE · 프로젝트의 연구·뉴스 결과를 12페이지 데이터 뉴스저널로 종합해 읽습니다.
 
-![뉴스저널 보관소 · 책과 열람 버튼](assets/shot_07.jpg)
+![뉴스저널 보관소 · 책과 열람 버튼](docs/assets/manual-review/shot_07.jpg)
 
 *뉴스저널 보관소 · 책과 열람 버튼 12.29 10:31:35*
 
-![뉴스저널 PDF 뷰어](assets/shot_08.jpg)
+![뉴스저널 PDF 뷰어](docs/assets/manual-review/shot_08.jpg)
 
 *뉴스저널 PDF 뷰어 12.29 10:32:05*
 
@@ -807,7 +807,7 @@ TOY UNIVERSE · 프로젝트의 연구·뉴스 결과를 12페이지 데이터 �
 
 DATA MATRIX · 데이터가 어떻게 수집·분석·검증되었고 어디까지 해석할 수 있는지 확인합니다.
 
-![6개의 연구 항목 큐브](assets/shot_00_annotated.jpg)
+![6개의 연구 항목 큐브](docs/assets/manual-review/shot_00_annotated.jpg)
 
 *6개의 연구 항목 큐브 12.29 10:29:09*
 
@@ -833,15 +833,15 @@ DATA MATRIX · 데이터가 어떻게 수집·분석·검증되었고 어디까�
 
 데이터가 무엇을 의미하는지 확인하는 세 가지 주요 정보 창.
 
-![01 데이터 출처](assets/shot_01.jpg)
+![01 데이터 출처](docs/assets/manual-review/shot_01.jpg)
 
 *01 데이터 출처 12.29 10:29:16*
 
-![02 분석 방법](assets/shot_02.jpg)
+![02 분석 방법](docs/assets/manual-review/shot_02.jpg)
 
 *02 분석 방법 12.29 10:29:25*
 
-![03 데이터 구조](assets/shot_03.jpg)
+![03 데이터 구조](docs/assets/manual-review/shot_03.jpg)
 
 *03 데이터 구조 12.29 10:29:33*
 
@@ -896,11 +896,11 @@ R18 원본 및 데이터 계약 검증 통과
 
 데이터 해석의 제한과 팀의 제작 역할을 확인합니다.
 
-![05 분석의 한계](assets/shot_04.jpg)
+![05 분석의 한계](docs/assets/manual-review/shot_04.jpg)
 
 *05 분석의 한계 12.29 10:30:24*
 
-![06 제작진](assets/shot_05.jpg)
+![06 제작진](docs/assets/manual-review/shot_05.jpg)
 
 *06 제작진 12.29 10:30:38*
 
@@ -925,7 +925,7 @@ R18 원본 및 데이터 계약 검증 통과
 TEAM PENTAGON  
 배경음 켜기 · 모션 감소
 
-![원본 PC 화면 일부를 참고용으로 표시](assets/shot_10.jpg)
+![원본 PC 화면 일부를 참고용으로 표시](docs/assets/manual-review/shot_10.jpg)
 
 CYBERPUNK CITY · 시민 문답
 
